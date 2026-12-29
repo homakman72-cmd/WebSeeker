@@ -1,0 +1,4175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebSeeker — Интернет-охота за сокровищами | KingHomak Studio</title>
+  <meta name="description" content="Ищите статьи в Википедии, фотографируйте предметы для нейросети и находите игры в Steam. Бесплатная браузерная игра WebSeeker от KingHomak Studio." />
+  <meta name="keywords" content="интернет охота за сокровищами, webseeker, kinghomak studio, браузерная игра, википедия челлендж, фото охота нейросеть, steam челлендж, викторина онлайн" />
+  <meta name="author" content="KingHomak Studio" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#151311" />
+
+  <!-- OpenGraph / Социальные сети -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="WebSeeker — KingHomak Studio" />
+  <meta property="og:title" content="WebSeeker — Интернет-охота за сокровищами | KingHomak Studio" />
+  <meta property="og:description" content="Ищите статьи в Википедии, фотографируйте предметы для нейросети и находите игры в Steam. Бесплатная браузерная игра WebSeeker от KingHomak Studio." />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WebSeeker — Интернет-охота за сокровищами | KingHomak Studio" />
+  <meta name="twitter:description" content="Ищите статьи в Википедии, фотографируйте предметы для нейросети и находите игры в Steam. Бесплатная браузерная игра WebSeeker от KingHomak Studio." />
+
+  <!-- Schema.org JSON-LD для Google и Яндекс -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "WebSeeker",
+    "alternateName": "WebSeeker — Интернет-охота за сокровищами",
+    "description": "Бесплатная браузерная игра от KingHomak Studio: ищите статьи в Википедии, фотографируйте объекты для нейросети MobileNet и подбирайте игры в Steam на время.",
+    "genre": ["Trivia", "Scavenger Hunt", "Puzzle"],
+    "inLanguage": "ru",
+    "gamePlatform": "Web Browser",
+    "operatingSystem": "All",
+    "applicationCategory": "Game",
+    "author": {
+      "@type": "Organization",
+      "name": "KingHomak Studio"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RUB"
+    }
+  }
+  </script>
+
+  <!-- Шрифты с полной поддержкой кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #151311;
+      --bg-surface: #1f1c19;
+      --bg-elevated: #292521;
+      --bg-input: #161412;
+      --border-subtle: rgba(246, 240, 230, 0.14);
+      --border-strong: rgba(246, 240, 230, 0.26);
+      --border-hover: rgba(255, 159, 28, 0.65);
+      --text-primary: #f6f0e6;
+      --text-secondary: #b7ac9e;
+      --text-muted: #82786c;
+
+      /* Палитра инди-игры: тёплый графит + мандарин, мята, золото, коралл, небо */
+      --accent-cyan: #ff9f1c;
+      --accent-cyan-dim: rgba(255, 159, 28, 0.14);
+      --accent-emerald: #36c982;
+      --accent-emerald-dim: rgba(54, 201, 130, 0.14);
+      --accent-amber: #f7c948;
+      --accent-amber-dim: rgba(247, 201, 72, 0.14);
+      --accent-rose: #ff5d5d;
+      --accent-rose-dim: rgba(255, 93, 93, 0.14);
+      --accent-violet: #5aa9ff;
+      --accent-violet-dim: rgba(90, 169, 255, 0.14);
+
+      --font-display: 'Rubik', system-ui, -apple-system, sans-serif;
+      --font-body: 'Rubik', system-ui, -apple-system, sans-serif;
+      --font-hand: 'Caveat', cursive;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      --radius-lg: 14px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+      --shadow-card: 4px 4px 0 rgba(0, 0, 0, 0.45);
+      --shadow-btn: 3px 3px 0 rgba(0, 0, 0, 0.5);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(rgba(246, 240, 230, 0.055) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255, 159, 28, 0.03) 0%, transparent 260px);
+      background-size: 22px 22px, 100% 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+    .hidden { display: none !important; }
+    .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== Шапка ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(21, 19, 17, 0.94);
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+      text-align: left;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .brand:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 4px; border-radius: 8px; }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-cyan);
+      border: 2px solid #0e0c0a;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 #0a0907;
+      transform: rotate(-4deg);
+      transition: transform 180ms var(--ease-out);
+    }
+    .brand:hover .brand-icon { transform: rotate(2deg) scale(1.04); }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+    .brand-name span { color: var(--accent-cyan); }
+    .brand-sub {
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ===== Кнопки ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--text-primary);
+      background: rgba(148, 163, 184, 0.08);
+      border-color: rgba(148, 163, 184, 0.28);
+    }
+
+    .btn-icon {
+      width: 40px;
+      padding: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent-cyan);
+      color: #161108;
+      border: 2px solid #0d0a07;
+      font-weight: 700;
+      box-shadow: var(--shadow-btn);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #ffad3d;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-subtle);
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #332e29;
+      border-color: var(--border-strong);
+    }
+
+    .btn-success {
+      background: var(--accent-emerald);
+      color: #091d12;
+      border: 2px solid #08120c;
+      font-weight: 700;
+      box-shadow: var(--shadow-btn);
+    }
+    .btn-success:hover:not(:disabled) {
+      background: #48d994;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-warning-outline {
+      background: transparent;
+      color: var(--accent-amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .btn-warning-outline:hover:not(:disabled) {
+      background: var(--accent-amber-dim);
+      border-color: rgba(245, 158, 11, 0.6);
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--accent-rose);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--accent-rose-dim);
+    }
+
+    .btn-lg {
+      min-height: 50px;
+      padding: 0 32px;
+      font-size: 0.96rem;
+      border-radius: var(--radius-md);
+    }
+
+    /* ===== Основная область ===== */
+    main {
+      flex: 1;
+      padding: 36px 0 48px;
+    }
+
+    .screen {
+      animation: screenIn 260ms var(--ease-out);
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Главное меню ===== */
+    .hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 8px auto 34px;
+    }
+
+    .hero-kicker {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin: 0 0 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 4.1vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      text-wrap: balance;
+    }
+
+    .hero-desc {
+      margin: 0 auto;
+      max-width: 58ch;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Панель никнейма */
+    .player-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 540px;
+      margin: 0 auto 28px;
+      padding: 8px 8px 8px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: border-color 160ms var(--ease-out);
+    }
+
+    .player-bar:focus-within {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+    }
+
+    .player-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent-cyan-dim);
+      color: var(--accent-cyan);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .player-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      font-weight: 600;
+      padding: 6px 0;
+    }
+    .player-input::placeholder { color: var(--text-muted); font-weight: 500; }
+
+    .player-best {
+      padding-right: 8px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Сетка режимов */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .mode-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .mode-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-elevated);
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .mode-card:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+
+    .mode-card.selected {
+      background: var(--bg-elevated);
+      border-color: var(--card-accent, var(--accent-cyan));
+      box-shadow: 0 0 0 1px var(--card-accent, var(--accent-cyan)), 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+
+    .mode-card[data-mode="wiki"] { --card-accent: var(--accent-emerald); --card-dim: var(--accent-emerald-dim); }
+    .mode-card[data-mode="photo"] { --card-accent: var(--accent-cyan); --card-dim: var(--accent-cyan-dim); }
+    .mode-card[data-mode="steam"] { --card-accent: var(--accent-amber); --card-dim: var(--accent-amber-dim); }
+    .mode-card[data-mode="mixed"] { --card-accent: var(--accent-violet); --card-dim: var(--accent-violet-dim); }
+
+    .mode-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mode-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--card-dim);
+      color: var(--card-accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .mode-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      color: transparent;
+      flex-shrink: 0;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .mode-card.selected .mode-check {
+      background: var(--card-accent);
+      border-color: var(--card-accent);
+      color: #06131a;
+    }
+
+    .mode-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0 0 2px;
+    }
+    .mode-meta strong { color: var(--card-accent); font-weight: 600; }
+
+    .mode-title {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .mode-desc {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .start-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .start-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ===== Игровой экран ===== */
+    .game-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .level-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .level-label {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .diff-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .diff-easy { color: var(--accent-emerald); }
+    .diff-medium { color: var(--accent-amber); }
+    .diff-hard { color: var(--accent-rose); }
+
+    .hud-timer {
+      text-align: center;
+    }
+    .timer-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      transition: color 180ms ease;
+    }
+    .timer-value.warning { color: var(--accent-amber); }
+    .timer-value.danger { color: var(--accent-rose); animation: timerPulse 0.8s ease-in-out infinite; }
+    @keyframes timerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .timer-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: flex-end;
+    }
+
+    .hud-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.2;
+    }
+    .hud-stat-label { font-size: 0.72rem; color: var(--text-muted); }
+    .hud-stat-val {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .combo-val { color: var(--accent-amber); }
+
+    .hearts-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .heart {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-rose);
+      transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out), color 200ms var(--ease-out);
+    }
+    .heart.lost {
+      color: var(--text-muted);
+      opacity: 0.28;
+      transform: scale(0.86);
+    }
+
+    .timer-bar-track {
+      height: 4px;
+      background: rgba(148, 163, 184, 0.12);
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent-cyan);
+      transform-origin: left center;
+      transition: transform 250ms linear, background-color 250ms ease;
+    }
+    .timer-bar-fill.warning { background: var(--accent-amber); }
+    .timer-bar-fill.danger { background: var(--accent-rose); }
+
+    /* Карточка задания */
+    .mission-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 18px;
+    }
+
+    .mission-kicker {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mission-kicker strong { font-weight: 700; }
+    .mission-kicker .accent-wiki { color: var(--accent-emerald); }
+    .mission-kicker .accent-photo { color: var(--accent-cyan); }
+    .mission-kicker .accent-steam { color: var(--accent-amber); }
+
+    .mission-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.22rem, 2.8vw, 1.62rem);
+      font-weight: 700;
+      line-height: 1.28;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .conditions-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .condition-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .condition-item.pass {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .condition-item.fail {
+      border-color: rgba(244, 63, 94, 0.4);
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    .cond-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+    }
+    .condition-item.pass .cond-icon { color: var(--accent-emerald); }
+    .condition-item.fail .cond-icon { color: var(--accent-rose); }
+
+    .cond-text { flex: 1; min-width: 0; }
+    .cond-detail {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .mission-helper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      white-space: nowrap;
+      transition: opacity 150ms ease;
+    }
+    .ext-link:hover { opacity: 0.82; text-decoration: underline; }
+
+    /* Поля ввода URL */
+    .input-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .url-form {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .url-input-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0 6px 0 14px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .url-input-wrap:focus-within {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+    }
+
+    .url-input {
+      flex: 1;
+      min-width: 0;
+      height: 46px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: var(--font-mono);
+    }
+    .url-input::placeholder { color: var(--text-muted); font-family: var(--font-body); }
+
+    .paste-mini-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .paste-mini-btn:hover { background: rgba(148, 163, 184, 0.12); color: var(--text-primary); }
+
+    /* Фото-охота */
+    .photo-dropzone {
+      border: 1.5px dashed rgba(34, 211, 238, 0.35);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .photo-dropzone:hover, .photo-dropzone.dragover {
+      border-color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.05);
+    }
+
+    .photo-dropzone-title {
+      font-weight: 700;
+      margin: 10px 0 4px;
+      font-size: 0.98rem;
+    }
+    .photo-dropzone-sub {
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      margin: 0 0 16px;
+    }
+    .photo-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .photo-preview-wrap {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-top: 16px;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #060911;
+      border: 1px solid var(--border-subtle);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-results-title {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+
+    .pred-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 0 0 12px;
+      padding: 0;
+      list-style: none;
+    }
+    .pred-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.86rem;
+    }
+    .pred-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pred-name {
+      color: var(--text-primary);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pred-name.match { color: var(--accent-emerald); }
+    .pred-pct {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .pred-bar {
+      height: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .pred-bar-fill {
+      height: 100%;
+      background: var(--accent-cyan);
+      border-radius: 99px;
+      transition: width 280ms var(--ease-out);
+    }
+    .pred-bar-fill.match { background: var(--accent-emerald); }
+
+    .model-loading-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 159, 28, 0.08);
+      border: 1.5px solid rgba(255, 159, 28, 0.3);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    /* Превью результата проверки (Вики / Steam) */
+    .result-preview {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .result-thumb {
+      width: 120px;
+      aspect-ratio: 460 / 215;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--bg-elevated);
+    }
+    .result-body { flex: 1; min-width: 0; }
+    .result-title { font-weight: 700; margin: 0 0 4px; font-size: 0.96rem; }
+    .result-meta { font-size: 0.8rem; color: var(--text-secondary); margin: 0 0 6px; }
+    .result-snippet { font-size: 0.83rem; color: var(--text-secondary); margin: 0; line-height: 1.45; }
+
+    /* Баннер вердикта */
+    .feedback-banner {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: screenIn 180ms var(--ease-out);
+    }
+    .feedback-banner.success {
+      background: var(--accent-emerald-dim);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .feedback-banner.error {
+      background: var(--accent-rose-dim);
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+    .feedback-banner.info {
+      background: var(--accent-amber-dim);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .feedback-copy { flex: 1; min-width: 220px; }
+    .feedback-title { font-weight: 700; font-size: 0.96rem; margin: 0 0 2px; }
+    .feedback-desc { font-size: 0.85rem; color: var(--text-secondary); margin: 0; }
+
+    .game-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== Game Over ===== */
+    .gameover-card {
+      max-width: 600px;
+      margin: 12px auto 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      text-align: center;
+    }
+
+    .gameover-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      margin: 0 0 8px;
+    }
+
+    .gameover-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .gameover-rank-note {
+      font-size: 0.92rem;
+      color: var(--accent-emerald);
+      font-weight: 600;
+      margin: 0 0 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .stat-box {
+      padding: 16px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    .stat-box-val {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    .stat-box-val.cyan { color: var(--accent-cyan); }
+    .stat-box-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .gameover-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== Подвал ===== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 20px 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .boosty-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      background: rgba(245, 158, 11, 0.06);
+      color: #fbbf24;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    .boosty-link:hover {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    /* ===== Модальные окна ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 7, 14, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 160ms ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      animation: modalIn 200ms var(--ease-out);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      background: var(--bg-input);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .filter-tab {
+      flex: 1;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .filter-tab:hover { color: var(--text-primary); }
+    .filter-tab.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .lb-table-wrap { overflow-x: auto; }
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .lb-table th {
+      text-align: left;
+      padding: 10px 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    .lb-table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      vertical-align: middle;
+    }
+    .lb-table tr:last-child td { border-bottom: none; }
+    .lb-table tr.is-player td {
+      background: rgba(255, 159, 28, 0.1);
+    }
+    .lb-rank { font-family: var(--font-mono); font-weight: 700; width: 42px; }
+    .lb-rank-1 { color: #fbbf24; }
+    .lb-rank-2 { color: #cbd5e1; }
+    .lb-rank-3 { color: #d97706; }
+    .lb-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .lb-table th.right { text-align: right; }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .rule-box {
+      padding: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    .rule-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .rule-box p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .rules-section {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+    .rules-section h4 { color: var(--text-primary); margin: 0 0 8px; font-size: 0.94rem; }
+    .rules-section ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+
+    /* Тост-уведомления */
+    .toast-host {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+    }
+    .toast {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background: #292521;
+      border: 2px solid rgba(255, 159, 28, 0.5);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      animation: toastIn 180ms var(--ease-out);
+      text-align: center;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Адаптивность ===== */
+    @media (max-width: 720px) {
+      .modes-grid, .rules-grid { grid-template-columns: 1fr; }
+      .header-inner { height: 62px; gap: 10px; }
+      .brand-name { font-size: 0.94rem; }
+      .brand-sub { font-size: 0.66rem; }
+      .btn-label-hide-sm { display: none; }
+      .hud {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "left right" "timer timer";
+        gap: 10px;
+      }
+      .hud-left { grid-area: left; }
+      .hud-right { grid-area: right; gap: 12px; }
+      .hud-timer { grid-area: timer; padding-top: 6px; border-top: 1px solid var(--border-subtle); }
+      .url-form { flex-direction: column; }
+      .photo-preview-wrap { grid-template-columns: 1fr; }
+      .result-preview { flex-direction: column; }
+      .result-thumb { width: 100%; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid .stat-box:last-child { grid-column: 1 / -1; }
+      .player-best { display: none; }
+      .mission-card { padding: 20px; }
+    }
+
+    @media (max-width: 440px) {
+      .container { padding: 0 14px; }
+      .brand-icon { width: 34px; height: 34px; }
+      .gameover-card { padding: 26px 18px; }
+    }
+
+    /* ===== Живой инди-характер (ручные детали) ===== */
+    .hero-kicker {
+      font-family: var(--font-hand);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin: 0 0 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.12;
+    }
+
+    .player-bar {
+      border: 2px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+    .player-bar:focus-within {
+      border-color: var(--accent-cyan);
+      box-shadow: 4px 4px 0 rgba(255, 159, 28, 0.28);
+    }
+    .player-avatar {
+      background: var(--accent-cyan);
+      color: #15110a;
+      border: 1.5px solid #0e0c0a;
+      transform: rotate(-3deg);
+    }
+
+    .mode-card {
+      border: 2px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+    .mode-card:hover {
+      transform: translate(-1px, -2px);
+      border-color: var(--border-strong);
+      box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.5);
+    }
+    .mode-card.selected {
+      border-color: var(--card-accent, var(--accent-cyan));
+      box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
+    }
+    .mode-icon {
+      border: 1.5px solid var(--card-accent);
+      transform: rotate(-4deg);
+      transition: transform 180ms var(--ease-out);
+    }
+    .mode-card:hover .mode-icon,
+    .mode-card.selected .mode-icon {
+      transform: rotate(2deg) scale(1.05);
+    }
+
+    .mode-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .mission-card,
+    .input-panel,
+    .gameover-card,
+    .hud {
+      border: 2px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+    .hud { border-bottom-width: 1.5px; box-shadow: 4px 0 0 rgba(0, 0, 0, 0.35); }
+    .url-input-wrap:focus-within {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 2px rgba(255, 159, 28, 0.2);
+    }
+    .photo-dropzone {
+      border: 2px dashed rgba(255, 159, 28, 0.42);
+    }
+    .photo-dropzone:hover, .photo-dropzone.dragover {
+      border-color: var(--accent-cyan);
+      background: rgba(255, 159, 28, 0.06);
+    }
+
+    .author-note {
+      max-width: 640px;
+      margin: 28px auto 0;
+      padding: 16px 20px;
+      background: #1b1815;
+      border: 1.5px dashed rgba(246, 240, 230, 0.22);
+      border-radius: var(--radius-md);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .author-sign {
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      display: block;
+      margin-top: 4px;
+    }
+    .author-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--accent-amber);
+      font-family: var(--font-hand);
+      font-weight: 700;
+      font-size: 1.15rem;
+      transform: rotate(-6deg);
+    }
+  </style>
+</head>
+<body>
+  <!-- Шапка сайта -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="btnHomeLogo" aria-label="На главную WebSeeker">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#161108" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18h18"></path>
+            <path d="M5 18l-1-9 5 4 3-6 3 6 5-4-1 9"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Web<span>Seeker</span></span>
+          <span class="brand-sub">от KingHomak Studio</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="btnOpenLeaderboard" aria-label="Таблица лидеров">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+          <span class="btn-label-hide-sm">Таблица лидеров</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="btnOpenRules" aria-label="Правила игры">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span class="btn-label-hide-sm">Правила</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-icon" id="btnToggleSound" aria-label="Выключить звук" title="Звук">
+          <svg id="iconSoundOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== ЭКРАН 1: ГЛАВНОЕ МЕНЮ ===== -->
+    <section id="screenMenu" class="screen" aria-label="Выбор режима игры">
+      <div class="hero">
+        <h1>Найди в инете, пока не вышел таймер</h1>
+        <p class="hero-desc">
+          Листаешь Википедию, фоткаешь предметы со стола или копаешься в каталоге Steam. Никаких регистраций и подписок — просто впиши ник и погнали.
+        </p>
+      </div>
+
+      <div class="player-bar">
+        <span class="player-avatar" id="playerAvatar" aria-hidden="true">И</span>
+        <input
+          type="text"
+          id="inputNickname"
+          class="player-input"
+          maxlength="20"
+          placeholder="Как тебя записать в рекорды?"
+          autocomplete="nickname"
+          aria-label="Никнейм игрока"
+        />
+        <span class="player-best tabular" id="playerBestHint"></span>
+      </div>
+
+      <div class="modes-grid" role="radiogroup" aria-label="Игровые режимы">
+        <button type="button" class="mode-card selected" data-mode="wiki" role="radio" aria-checked="true">
+          <div class="mode-card-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <path d="M11 8v6"></path>
+                <path d="M8 11h6"></path>
+              </svg>
+            </span>
+            <span class="mode-check" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+          </div>
+          <div>
+            <p class="mode-meta"><strong>Википедия</strong> · Ищем статьи</p>
+            <h2 class="mode-title">Поиск страницы</h2>
+            <p class="mode-desc">Выпадают тема, слова или год — открываешь ru.wikipedia.org, находишь нужную статью и кидаешь ссылку. Проверим текст прямо на месте.</p>
+          </div>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="photo" role="radio" aria-checked="false">
+          <div class="mode-card-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                <circle cx="12" cy="13" r="3"></circle>
+              </svg>
+            </span>
+            <span class="mode-check" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+          </div>
+          <div>
+            <p class="mode-meta"><strong>Камера или Ctrl+V</strong> · Локальная нейронка</p>
+            <h2 class="mode-title">Фото-охота</h2>
+            <p class="mode-desc">Сфоткай то, что лежит рядом, или просто вставь картинку из буфера. Маленькая модель прямо в браузере проверит, попал ли ты.</p>
+          </div>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="steam" role="radio" aria-checked="false">
+          <div class="mode-card-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" y1="12" x2="10" y2="12"></line>
+                <line x1="8" y1="10" x2="8" y2="14"></line>
+                <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                <rect x="2" y="6" width="20" height="12" rx="6"></rect>
+              </svg>
+            </span>
+            <span class="mode-check" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+          </div>
+          <div>
+            <p class="mode-meta"><strong>Steam и Epic Games</strong> · Подбор игры</p>
+            <h2 class="mode-title">Охота за играми</h2>
+            <p class="mode-desc">Вспомни или найди игру в Steam или Epic Games под нужные условия (жанр, цена, год, описание). Кидай ссылку — проверим карточку.</p>
+          </div>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="mixed" role="radio" aria-checked="false">
+          <div class="mode-card-top">
+            <span class="mode-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+            </span>
+            <span class="mode-check" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+          </div>
+          <div>
+            <p class="mode-meta"><strong>Всё подряд</strong> · Бесконечный микс</p>
+            <h2 class="mode-title">Смешанный челлендж</h2>
+            <p class="mode-desc">Каждый раунд случайно мешает Википедию, фотки и Steam. Самый весёлый режим, если хочется проверить скорость и смекалку.</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="start-row">
+        <button type="button" class="btn btn-primary btn-lg" id="btnStartGame">
+          <span>Погнали играть</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+        <div class="start-hint">
+          3 жизни · 1 пропуск за игру · комбо до ×3 · рекорды хранятся у тебя в браузере
+        </div>
+      </div>
+
+      <aside class="author-note" aria-label="Записка от автора">
+        <span class="author-badge" aria-hidden="true">КХ</span>
+        <div>
+          Сделал эту игру для друзей и всех, кто любит залипать в интернет-челленджи. Без рекламы, логинов и платных серверов — если поймаешь странный баг или придумаешь прикольный режим, заглядывай на Boosty.
+          <span class="author-sign">— KingHomak</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ===== ЭКРАН 2: АКТИВНАЯ ИГРА ===== -->
+    <section id="screenGame" class="screen hidden" aria-label="Игровой процесс">
+      <div class="game-wrap">
+        <div class="hud">
+          <div class="hud-left">
+            <button type="button" class="btn btn-ghost btn-icon" id="btnExitGame" title="В главное меню" aria-label="Выйти в меню">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <div class="level-meta">
+              <span class="level-label tabular" id="hudLevel">Уровень 1</span>
+              <span class="diff-label diff-easy" id="hudDifficulty">Лёгкий · 120 сек</span>
+            </div>
+          </div>
+
+          <div class="hud-timer">
+            <div class="timer-value" id="hudTimer">02:00</div>
+            <div class="timer-sub">осталось времени</div>
+          </div>
+
+          <div class="hud-right">
+            <div class="hud-stat">
+              <span class="hud-stat-label">Жизни</span>
+              <div class="hearts-row" id="hudHearts" aria-label="Оставшиеся жизни"></div>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-stat-label">Очки</span>
+              <span class="hud-stat-val" id="hudScore">0</span>
+            </div>
+            <div class="hud-stat hidden" id="hudComboWrap">
+              <span class="hud-stat-label">Комбо</span>
+              <span class="hud-stat-val combo-val" id="hudCombo">×1</span>
+            </div>
+          </div>
+        </div>
+        <div class="timer-bar-track" aria-hidden="true">
+          <div class="timer-bar-fill" id="timerBarFill"></div>
+        </div>
+
+        <!-- Карточка текущего задания -->
+        <article class="mission-card" id="missionCard">
+          <div class="mission-kicker">
+            <span id="missionModeLabel">Поиск страницы</span>
+            <span id="missionRuleHint" class="tabular"></span>
+          </div>
+          <h2 class="mission-title" id="missionTitle">Загрузка задания…</h2>
+          <ul class="conditions-list" id="conditionsList"></ul>
+          <div class="mission-helper-row">
+            <span id="missionTip">Подсказка: используй официальный поиск</span>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="ext-link" id="missionExtLink">
+                <span>Открыть поиск</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="ext-link hidden" id="missionExtLink2">
+                <span>Поиск в Epic Games</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Зона ввода: Википедия и Steam -->
+        <div class="input-panel hidden" id="panelUrlInput">
+          <form class="url-form" id="formUrlSubmit">
+            <div class="url-input-wrap">
+              <input
+                type="url"
+                id="inputUrlAnswer"
+                class="url-input"
+                placeholder="https://ru.wikipedia.org/wiki/..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Ссылка на ответ"
+              />
+              <button type="button" class="paste-mini-btn" id="btnPasteUrl">Вставить</button>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btnVerifyUrl">
+              <span>Проверить</span>
+            </button>
+          </form>
+          <div id="urlResultPreview"></div>
+        </div>
+
+        <!-- Зона ввода: Фото-охота -->
+        <div class="input-panel hidden" id="panelPhotoInput">
+          <div class="model-loading-bar hidden" id="modelLoadingBar">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="modelLoadingText">Загружаем нейросеть MobileNet в браузер (один раз за сессию)…</span>
+          </div>
+
+          <div class="photo-dropzone" id="photoDropzone" role="button" tabindex="0" aria-label="Загрузить или вставить фотографию">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff9f1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <div class="photo-dropzone-title">Перетащи фото, загрузи файл или нажми Ctrl+V</div>
+            <p class="photo-dropzone-sub">Поддерживаются JPG, PNG и WebP. Фото обрабатывается локально на твоём устройстве и никуда не отправляется.</p>
+            <div class="photo-actions">
+              <button type="button" class="btn btn-primary" id="btnChoosePhoto">Выбрать файл</button>
+              <button type="button" class="btn btn-secondary" id="btnCameraPhoto">Сделать фото</button>
+            </div>
+            <input type="file" id="inputPhotoFile" accept="image/*" class="hidden" />
+            <input type="file" id="inputCameraFile" accept="image/*" capture="environment" class="hidden" />
+          </div>
+
+          <div class="photo-preview-wrap hidden" id="photoPreviewWrap">
+            <div class="photo-frame">
+              <img id="photoPreviewImg" src="" alt="Загруженное фото для распознавания" />
+            </div>
+            <div>
+              <p class="photo-results-title" id="photoStatusTitle">Анализируем изображение…</p>
+              <ul class="pred-list" id="photoPredList"></ul>
+              <button type="button" class="btn btn-secondary" id="btnRetryPhoto">Загрузить другое фото</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Баннер результата проверки -->
+        <div class="feedback-banner hidden" id="feedbackBanner" role="status" aria-live="polite">
+          <div class="feedback-copy">
+            <p class="feedback-title" id="feedbackTitle"></p>
+            <p class="feedback-desc" id="feedbackDesc"></p>
+          </div>
+          <div id="feedbackActionSlot"></div>
+        </div>
+
+        <!-- Нижние действия раунда -->
+        <div class="game-footer-actions">
+          <button type="button" class="btn btn-warning-outline" id="btnSkipRound">
+            Пропустить задание (−150 очков) · 1/1
+          </button>
+          <span class="diff-label" id="exitConfirmSlot" style="color: var(--text-muted);"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ЭКРАН 3: GAME OVER ===== -->
+    <section id="screenGameOver" class="screen hidden" aria-label="Результаты игры">
+      <div class="gameover-card">
+        <p class="gameover-eyebrow" id="goModeLabel">Поиск страницы</p>
+        <h2 class="gameover-title">Охота окончена</h2>
+        <p class="gameover-rank-note" id="goRankNote"></p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-box-val cyan" id="goScore">0</div>
+            <div class="stat-box-label">Итоговый счёт</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-val" id="goLevel">0</div>
+            <div class="stat-box-label">Пройдено уровней</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-val" id="goCombo">×1</div>
+            <div class="stat-box-label">Лучшее комбо</div>
+          </div>
+        </div>
+
+        <div class="gameover-actions">
+          <button type="button" class="btn btn-primary" id="btnShareResult">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span id="shareBtnLabel">Поделиться результатом</span>
+          </button>
+          <button type="button" class="btn btn-success" id="btnPlayAgain">Играть снова</button>
+          <button type="button" class="btn btn-secondary" id="btnGoLeaderboard">Таблица лидеров</button>
+          <button type="button" class="btn btn-ghost" id="btnGoMenu">На главную</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Создано в KingHomak Studio © 2026</span>
+      <a href="https://boosty.to/kinghomakstudio/donate" target="_blank" rel="noopener noreferrer" class="boosty-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span>Поддержать автора на Boosty</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Модальное окно: Таблица лидеров -->
+  <div class="modal-backdrop hidden" id="modalLeaderboard" role="dialog" aria-modal="true" aria-labelledby="lbModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="lbModalTitle">Таблица лидеров — Топ-10</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modalLeaderboard" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Фильтр по режиму">
+        <button type="button" class="filter-tab active" data-lb-filter="all" role="tab">Все режимы</button>
+        <button type="button" class="filter-tab" data-lb-filter="wiki" role="tab">Википедия</button>
+        <button type="button" class="filter-tab" data-lb-filter="photo" role="tab">Фото</button>
+        <button type="button" class="filter-tab" data-lb-filter="steam" role="tab">Steam / Epic</button>
+        <button type="button" class="filter-tab" data-lb-filter="mixed" role="tab">Микс</button>
+      </div>
+
+      <div class="lb-table-wrap">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Игрок</th>
+              <th>Режим</th>
+              <th class="right">Ур.</th>
+              <th class="right">Очки</th>
+              <th class="right">Дата</th>
+            </tr>
+          </thead>
+          <tbody id="lbTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Правила -->
+  <div class="modal-backdrop hidden" id="modalRules" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="rulesModalTitle">Правила WebSeeker</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modalRules" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-box">
+          <h4 style="color: var(--accent-emerald);">Поиск страницы (Википедия)</h4>
+          <p>Найди статью на ru.wikipedia.org, которая подходит под условия, и вставь ссылку. Проверка идёт через открытый API Википедии.</p>
+        </div>
+        <div class="rule-box">
+          <h4 style="color: var(--accent-cyan);">Фото-охота (MobileNet)</h4>
+          <p>Загрузи фото, сделай снимок или вставь картинку через Ctrl+V. Нейросеть работает прямо в браузере и ищет нужный предмет.</p>
+        </div>
+        <div class="rule-box">
+          <h4 style="color: var(--accent-amber);">Охота за играми (Steam и Epic Games)</h4>
+          <p>Найди игру в Steam (store.steampowered.com/app/ID/) или Epic Games Store (store.epicgames.com/p/название) — проверим жанр, цену, год выхода и описание.</p>
+        </div>
+        <div class="rule-box">
+          <h4 style="color: var(--accent-violet);">Смешанный челлендж</h4>
+          <p>Бесконечная серия заданий, где каждый новый уровень случайно выбирается из первых трёх режимов.</p>
+        </div>
+      </div>
+
+      <div class="rules-section">
+        <h4>Прогрессия сложности и очки</h4>
+        <ul>
+          <li><strong>Уровни 1–3 (Лёгкие):</strong> 1 основное условие и 120 секунд на поиск.</li>
+          <li><strong>Уровни 4–7 (Средние):</strong> 2 условия одновременно (или повышенная точность нейросети) и 90 секунд.</li>
+          <li><strong>Уровни 8+ (Хардкор):</strong> 3 условия или редкие предметы, жёсткий таймер 60 секунд.</li>
+          <li><strong>Жизни и пропуск:</strong> у тебя 3 сердца. Неверный ответ или конец таймера отнимает 1 жизнь. Сбои внешних прокси Steam жизни не снимают. Один раз за игру можно пропустить задание за −150 очков.</li>
+          <li><strong>Комбо и бонус скорости:</strong> серия побед подряд увеличивает множитель очков (×1.5, ×2, ×3), а оставшиеся секунды добавляют бонус времени.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =====================================================================
+     *  НАСТРОЙКА ГЛОБАЛЬНОГО ОНЛАЙН-ЛИДЕРБОРДА (Firebase / Supabase)
+     * ---------------------------------------------------------------------
+     *  Сейчас таблица лидеров работает локально через localStorage.
+     *  Чтобы подключить общий онлайн-рейтинг, вставь свои ключи ниже
+     *  и реализуй методы remoteLeaderboard.load() и remoteLeaderboard.save().
+     *
+     *  Пример для Firebase Firestore:
+     *  const CLOUD_CONFIG = {
+     *    provider: 'firebase',
+     *    apiKey: 'YOUR_FIREBASE_API_KEY',
+     *    authDomain: 'your-project.firebaseapp.com',
+     *    projectId: 'your-project-id'
+     *  };
+     *
+     *  Пример для Supabase:
+     *  const CLOUD_CONFIG = {
+     *    provider: 'supabase',
+     *    url: 'https://YOUR_PROJECT.supabase.co',
+     *    anonKey: 'YOUR_SUPABASE_ANON_KEY',
+     *    table: 'webseeker_leaderboard'
+     *  };
+     * ===================================================================== */
+    const CLOUD_CONFIG = {
+      enabled: false,
+      provider: 'none', // 'firebase' | 'supabase'
+    };
+
+    const STORAGE_KEYS = {
+      leaderboard: 'webseeker_leaderboard_v1',
+      nickname: 'webseeker_nickname_v1',
+      muted: 'webseeker_muted_v1',
+    };
+
+    const MODE_META = {
+      wiki: { label: 'Поиск страницы', short: 'Википедия', accentClass: 'accent-wiki' },
+      photo: { label: 'Фото-охота', short: 'Фото', accentClass: 'accent-photo' },
+      steam: { label: 'Охота за играми', short: 'Steam / Epic', accentClass: 'accent-steam' },
+      mixed: { label: 'Смешанный челлендж', short: 'Микс', accentClass: '' },
+    };
+
+    // ===== Утилиты =====
+    const $ = (id) => document.getElementById(id);
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const pickN = (arr, n) => {
+      const copy = [...arr];
+      const out = [];
+      while (out.length < n && copy.length) {
+        const idx = Math.floor(Math.random() * copy.length);
+        out.push(copy.splice(idx, 1)[0]);
+      }
+      return out;
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function stripHtml(html) {
+      const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+      return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function formatClock(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function formatNumber(n) {
+      return Number(n || 0).toLocaleString('ru-RU');
+    }
+
+    function showToast(text) {
+      const host = $('toastHost');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = text;
+      host.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'opacity 180ms ease, transform 180ms ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2400);
+    }
+
+    // ===== Звуковой движок (Web Audio API) =====
+    const SoundFX = {
+      ctx: null,
+      muted: localStorage.getItem(STORAGE_KEYS.muted) === '1',
+      ensure() {
+        if (this.muted) return null;
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          this.ctx = new AC();
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return this.ctx;
+      },
+      tone(freq, dur, type = 'sine', gain = 0.06, delay = 0) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const vol = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        vol.gain.setValueAtTime(0.0001, now);
+        vol.gain.exponentialRampToValueAtTime(gain, now + 0.015);
+        vol.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(vol).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      },
+      click() { this.tone(520, 0.05, 'triangle', 0.035); },
+      success() {
+        this.tone(523.25, 0.14, 'triangle', 0.065, 0);
+        this.tone(659.25, 0.14, 'triangle', 0.065, 0.07);
+        this.tone(783.99, 0.24, 'triangle', 0.075, 0.14);
+      },
+      error() {
+        this.tone(220, 0.14, 'sawtooth', 0.04, 0);
+        this.tone(174.61, 0.22, 'sawtooth', 0.04, 0.1);
+      },
+      tick() { this.tone(880, 0.04, 'sine', 0.025); },
+      skip() {
+        this.tone(392, 0.09, 'triangle', 0.045, 0);
+        this.tone(330, 0.14, 'triangle', 0.045, 0.07);
+      },
+      gameOver() {
+        this.tone(392, 0.18, 'triangle', 0.06, 0);
+        this.tone(329.6, 0.2, 'triangle', 0.06, 0.14);
+        this.tone(261.6, 0.36, 'triangle', 0.065, 0.28);
+      },
+    };
+
+    // ===== База знаний для процедурного генератора: Википедия =====
+    const WIKI_THEMES = [
+      {
+        name: 'Космос и астрономия',
+        searchHint: 'космос планета телескоп',
+        keywords: [
+          { label: 'орбита', stems: ['орбит'] },
+          { label: 'телескоп', stems: ['телескоп'] },
+          { label: 'галактика', stems: ['галактик'] },
+          { label: 'космонавт', stems: ['космонавт', 'астронавт'] },
+          { label: 'атмосфера', stems: ['атмосфер'] },
+          { label: 'спутник', stems: ['спутник'] },
+          { label: 'астероид', stems: ['астероид'] },
+          { label: 'звезда', stems: ['звезд', 'звёзд'] },
+          { label: 'ракета', stems: ['ракет'] },
+          { label: 'планета', stems: ['планет'] },
+        ],
+        years: [
+          { label: 'упоминается год между 1957 и 1975', min: 1957, max: 1975 },
+          { label: 'упоминается год между 1990 и 2026', min: 1990, max: 2026 },
+          { label: 'упоминается год до 1900', min: 1400, max: 1899 },
+        ],
+      },
+      {
+        name: 'История и цивилизации',
+        searchHint: 'история империя битва',
+        keywords: [
+          { label: 'империя', stems: ['импери'] },
+          { label: 'битва', stems: ['битв', 'сражени'] },
+          { label: 'династия', stems: ['династи'] },
+          { label: 'договор', stems: ['договор'] },
+          { label: 'экспедиция', stems: ['экспедици'] },
+          { label: 'флот', stems: ['флот'] },
+          { label: 'археология', stems: ['археолог'] },
+          { label: 'крепость', stems: ['крепост'] },
+          { label: 'летопись', stems: ['летопис'] },
+          { label: 'правитель', stems: ['правител', 'император', 'цар'] },
+        ],
+        years: [
+          { label: 'упоминается год между 1700 и 1899', min: 1700, max: 1899 },
+          { label: 'упоминается год между 1900 и 1945', min: 1900, max: 1945 },
+          { label: 'упоминается год до 1600', min: 1000, max: 1599 },
+        ],
+      },
+      {
+        name: 'Наука и открытия',
+        searchHint: 'физика открытие премия',
+        keywords: [
+          { label: 'эксперимент', stems: ['эксперимент'] },
+          { label: 'теория', stems: ['теори'] },
+          { label: 'формула', stems: ['формул'] },
+          { label: 'энергия', stems: ['энерги'] },
+          { label: 'молекула', stems: ['молекул'] },
+          { label: 'излучение', stems: ['излучени'] },
+          { label: 'премия', stems: ['преми'] },
+          { label: 'институт', stems: ['институт'] },
+          { label: 'лаборатория', stems: ['лаборатори'] },
+          { label: 'открытие', stems: ['открыти'] },
+        ],
+        years: [
+          { label: 'упоминается год между 1900 и 1960', min: 1900, max: 1960 },
+          { label: 'упоминается год между 1970 и 2026', min: 1970, max: 2026 },
+          { label: 'упоминается год до 1900', min: 1500, max: 1899 },
+        ],
+      },
+      {
+        name: 'Игры и технологии',
+        searchHint: 'видеоигра разработчик движок',
+        keywords: [
+          { label: 'разработчик', stems: ['разработчик'] },
+          { label: 'алгоритм', stems: ['алгоритм'] },
+          { label: 'процессор', stems: ['процессор'] },
+          { label: 'программа', stems: ['программ'] },
+          { label: 'консоль', stems: ['консол'] },
+          { label: 'сервер', stems: ['сервер'] },
+          { label: 'жанр', stems: ['жанр'] },
+          { label: 'движок', stems: ['движк', 'движок'] },
+          { label: 'графика', stems: ['график'] },
+          { label: 'релиз', stems: ['релиз', 'выпуск'] },
+        ],
+        years: [
+          { label: 'упоминается год между 1980 и 1999', min: 1980, max: 1999 },
+          { label: 'упоминается год между 2000 и 2015', min: 2000, max: 2015 },
+          { label: 'упоминается год между 2016 и 2026', min: 2016, max: 2026 },
+        ],
+      },
+      {
+        name: 'География и природа',
+        searchHint: 'океан вулкан заповедник',
+        keywords: [
+          { label: 'океан', stems: ['океан'] },
+          { label: 'остров', stems: ['остров'] },
+          { label: 'вулкан', stems: ['вулкан'] },
+          { label: 'климат', stems: ['климат'] },
+          { label: 'хребет', stems: ['хребет', 'хребт'] },
+          { label: 'заповедник', stems: ['заповедник'] },
+          { label: 'население', stems: ['населени'] },
+          { label: 'площадь', stems: ['площад'] },
+          { label: 'побережье', stems: ['побережь', 'берег'] },
+          { label: 'полуостров', stems: ['полуостров'] },
+        ],
+        years: [
+          { label: 'упоминается год между 1800 и 1950', min: 1800, max: 1950 },
+          { label: 'упоминается год между 1980 и 2026', min: 1980, max: 2026 },
+        ],
+      },
+      {
+        name: 'Кино, музыка и книги',
+        searchHint: 'фильм режиссёр альбом роман',
+        keywords: [
+          { label: 'режиссёр', stems: ['режиссёр', 'режиссер'] },
+          { label: 'альбом', stems: ['альбом'] },
+          { label: 'фестиваль', stems: ['фестивал'] },
+          { label: 'сценарий', stems: ['сценари'] },
+          { label: 'премьера', stems: ['премьер'] },
+          { label: 'роман', stems: ['роман'] },
+          { label: 'композитор', stems: ['композитор'] },
+          { label: 'художник', stems: ['художник'] },
+          { label: 'театр', stems: ['театр'] },
+          { label: 'награда', stems: ['наград', 'оскар'] },
+        ],
+        years: [
+          { label: 'упоминается год между 1960 и 1995', min: 1960, max: 1995 },
+          { label: 'упоминается год между 2000 и 2026', min: 2000, max: 2026 },
+        ],
+      },
+      {
+        name: 'Животный мир',
+        searchHint: 'хищник обитает семейство',
+        keywords: [
+          { label: 'хищник', stems: ['хищн'] },
+          { label: 'обитает', stems: ['обита'] },
+          { label: 'популяция', stems: ['популяци'] },
+          { label: 'семейство', stems: ['семейств'] },
+          { label: 'рацион', stems: ['рацион', 'питает'] },
+          { label: 'эволюция', stems: ['эволюци'] },
+          { label: 'длина тела', stems: ['длин'] },
+          { label: 'окрас', stems: ['окрас'] },
+          { label: 'ареал', stems: ['ареал'] },
+          { label: 'детёныш', stems: ['детёныш', 'детеныш'] },
+        ],
+        years: [
+          { label: 'упоминается год между 1750 и 1920', min: 1750, max: 1920 },
+          { label: 'упоминается год между 1990 и 2026', min: 1990, max: 2026 },
+        ],
+      },
+      {
+        name: 'Спорт и рекорды',
+        searchHint: 'чемпионат олимпийский рекорд',
+        keywords: [
+          { label: 'чемпионат', stems: ['чемпионат'] },
+          { label: 'олимпийский', stems: ['олимпийск', 'олимпиад'] },
+          { label: 'рекорд', stems: ['рекорд'] },
+          { label: 'турнир', stems: ['турнир'] },
+          { label: 'тренер', stems: ['тренер'] },
+          { label: 'медаль', stems: ['медал'] },
+          { label: 'стадион', stems: ['стадион'] },
+          { label: 'сезон', stems: ['сезон'] },
+          { label: 'сборная', stems: ['сборн'] },
+          { label: 'матч', stems: ['матч'] },
+        ],
+        years: [
+          { label: 'упоминается год между 1950 и 1999', min: 1950, max: 1999 },
+          { label: 'упоминается год между 2000 и 2026', min: 2000, max: 2026 },
+        ],
+      },
+    ];
+
+    // ===== Словарь объектов для Фото-охоты (проверенные классы ImageNet / MobileNet v2) =====
+    const PHOTO_TARGETS = [
+      // Easy — легко найти дома или быстро загуглить
+      { id: 'cat', tier: 'easy', label: 'Кошка', hint: 'любая порода или домашний кот', match: ['tabby', 'tiger cat', 'persian cat', 'siamese cat', 'egyptian cat', 'lynx'] },
+      { id: 'dog', tier: 'easy', label: 'Собака', hint: 'любая порода', match: ['golden retriever', 'labrador retriever', 'german shepherd', 'siberian husky', 'pug', 'beagle', 'chihuahua', 'pembroke', 'cardigan', 'french bulldog', 'dalmatian', 'poodle', 'cocker spaniel', 'rottweiler', 'boxer', 'dachshund', 'samoyed', 'malamute', 'pomeranian', 'border collie', 'yorkshire terrier', 'shih-tzu', 'english foxhound', 'bernese mountain dog', 'bull mastiff', 'great dane', 'collie', 'corgi', 'spaniel', 'terrier', 'retriever', 'hound', 'shepherd'] },
+      { id: 'mug', tier: 'easy', label: 'Кружка или чашка', hint: 'чашка чая, кофе или кружка', match: ['coffee mug', 'cup', 'espresso', 'teapot', 'pitcher'] },
+      { id: 'keyboard', tier: 'easy', label: 'Клавиатура', hint: 'компьютерная или от ноутбука', match: ['computer keyboard', 'typewriter keyboard', 'space bar'] },
+      { id: 'mouse', tier: 'easy', label: 'Компьютерная мышь', hint: 'проводная или беспроводная', match: ['mouse'] },
+      { id: 'phone', tier: 'easy', label: 'Телефон или смартфон', hint: 'крупным планом', match: ['cellular telephone', 'dial telephone', 'pay-phone', 'ipod'] },
+      { id: 'laptop', tier: 'easy', label: 'Ноутбук', hint: 'открытый экран хорошо видно', match: ['laptop', 'notebook'] },
+      { id: 'monitor', tier: 'easy', label: 'Монитор или телевизор', hint: 'экран ПК или ТВ', match: ['monitor', 'screen', 'television', 'desktop computer', 'crt screen'] },
+      { id: 'book', tier: 'easy', label: 'Книга или комикс', hint: 'обложка или книжная полка', match: ['book jacket', 'comic book', 'binder', 'bookcase'] },
+      { id: 'bottle', tier: 'easy', label: 'Бутылка', hint: 'вода, лимонад или стеклянная бутылка', match: ['water bottle', 'wine bottle', 'pop bottle', 'beer bottle', 'soap dispenser'] },
+      { id: 'banana', tier: 'easy', label: 'Банан', hint: 'один или связка бананов', match: ['banana'] },
+      { id: 'apple', tier: 'easy', label: 'Яблоко', hint: 'лучше зелёное или крупное красное', match: ['granny smith', 'pomegranate'] },
+      { id: 'orange', tier: 'easy', label: 'Апельсин', hint: 'или похожий яркий цитрус', match: ['orange'] },
+      { id: 'lemon', tier: 'easy', label: 'Лимон', hint: 'целый или в разрезе', match: ['lemon'] },
+      { id: 'clock', tier: 'easy', label: 'Часы', hint: 'настенные, настольные или наручные', match: ['analog clock', 'wall clock', 'digital clock', 'digital watch', 'stopwatch', 'hourglass'] },
+      { id: 'sunglasses', tier: 'easy', label: 'Солнцезащитные очки', hint: 'на столе или на человеке', match: ['sunglasses', 'sunglass'] },
+      { id: 'shoe', tier: 'easy', label: 'Кроссовок или обувь', hint: 'сбоку видно лучше всего', match: ['running shoe', 'loafer', 'sandal', 'cowboy boot', 'clog'] },
+      { id: 'chair', tier: 'easy', label: 'Стул или кресло', hint: 'любой интерьерный стул', match: ['folding chair', 'rocking chair', 'barber chair', 'studio couch', 'park bench', 'throne'] },
+      { id: 'remote', tier: 'easy', label: 'Пульт управления', hint: 'от телевизора или приставки', match: ['remote control'] },
+      { id: 'backpack', tier: 'easy', label: 'Рюкзак или сумка', hint: 'городской или школьный', match: ['backpack', 'mailbag', 'messenger bag', 'purse'] },
+      { id: 'car', tier: 'easy', label: 'Автомобиль', hint: 'легковая машина, джип или спорткар', match: ['sports car', 'convertible', 'minivan', 'limousine', 'cab', 'beach wagon', 'jeep', 'racer', 'police van', 'pickup', 'moving van', 'model t'] },
+      { id: 'lamp', tier: 'easy', label: 'Лампа или торшер', hint: 'настольная или с абажуром', match: ['table lamp', 'lampshade', 'spotlight'] },
+      { id: 'umbrella', tier: 'easy', label: 'Зонт', hint: 'желательно в раскрытом виде', match: ['umbrella'] },
+      { id: 'bicycle', tier: 'easy', label: 'Велосипед', hint: 'горный, городской или двухместный', match: ['mountain bike', 'bicycle-built-for-two', 'tricycle', 'unicycle'] },
+      { id: 'pillow', tier: 'easy', label: 'Подушка', hint: 'на кровати или диване', match: ['pillow', 'quilt'] },
+
+      // Medium — более специфичные предметы
+      { id: 'guitar', tier: 'medium', label: 'Гитара', hint: 'акустическая, электрогитара или укулеле', match: ['acoustic guitar', 'electric guitar', 'banjo'] },
+      { id: 'pizza', tier: 'medium', label: 'Пицца', hint: 'целая или кусочек крупным планом', match: ['pizza'] },
+      { id: 'burger', tier: 'medium', label: 'Бургер', hint: 'гамбургер или чизбургер', match: ['cheeseburger'] },
+      { id: 'strawberry', tier: 'medium', label: 'Клубника', hint: 'одна ягода или тарелка', match: ['strawberry'] },
+      { id: 'icecream', tier: 'medium', label: 'Мороженое', hint: 'рожок, стаканчик или эскимо', match: ['ice cream', 'ice lolly'] },
+      { id: 'bread', tier: 'medium', label: 'Хлеб или выпечка', hint: 'багет, бублик или крендель', match: ['french loaf', 'bagel', 'pretzel', 'bakery'] },
+      { id: 'toaster', tier: 'medium', label: 'Тостер', hint: 'кухонный прибор для тостов', match: ['toaster'] },
+      { id: 'microwave', tier: 'medium', label: 'Микроволновка', hint: 'микроволновая печь', match: ['microwave'] },
+      { id: 'fridge', tier: 'medium', label: 'Холодильник', hint: 'целиком или дверца с ручкой', match: ['refrigerator'] },
+      { id: 'ball', tier: 'medium', label: 'Спортивный мяч', hint: 'футбольный, баскетбольный, теннисный', match: ['soccer ball', 'basketball', 'volleyball', 'rugby ball', 'tennis ball', 'baseball', 'ping-pong ball', 'golf ball'] },
+      { id: 'camera', tier: 'medium', label: 'Фотоаппарат', hint: 'зеркалка или камера мгновенной печати', match: ['reflex camera', 'polaroid camera'] },
+      { id: 'microphone', tier: 'medium', label: 'Микрофон', hint: 'студийный, сценический или петличка', match: ['microphone'] },
+      { id: 'candle', tier: 'medium', label: 'Свеча', hint: 'лучше зажжённая', match: ['candle'] },
+      { id: 'trafficlight', tier: 'medium', label: 'Светофор', hint: 'на улице или фото', match: ['traffic light'] },
+      { id: 'bus', tier: 'medium', label: 'Автобус или троллейбус', hint: 'городской или школьный', match: ['school bus', 'minibus', 'trolleybus'] },
+      { id: 'mushroom', tier: 'medium', label: 'Гриб', hint: 'лесной или съедобный крупным планом', match: ['mushroom', 'agaric', 'gyromitra', 'bolete', 'earthstar'] },
+      { id: 'bird', tier: 'medium', label: 'Птица', hint: 'попугай, сова, воробей, утка и др.', match: ['robin', 'jay', 'magpie', 'chickadee', 'goldfinch', 'parrot', 'macaw', 'lorikeet', 'cockatoo', 'peacock', 'african grey', 'owl', 'eagle', 'hawk', 'flamingo', 'stork', 'pelican', 'penguin', 'swan', 'duck', 'goose', 'toucan', 'hummingbird', 'kingfisher', 'woodpecker', 'ostrich'] },
+      { id: 'pineapple', tier: 'medium', label: 'Ананас', hint: 'целый плод с листьями', match: ['pineapple'] },
+      { id: 'broccoli', tier: 'medium', label: 'Брокколи', hint: 'свежий или на тарелке', match: ['broccoli'] },
+      { id: 'pepper', tier: 'medium', label: 'Болгарский перец', hint: 'красный, жёлтый или зелёный', match: ['bell pepper'] },
+      { id: 'pen', tier: 'medium', label: 'Шариковая или перьевая ручка', hint: 'крупным планом на светлом фоне', match: ['ballpoint', 'fountain pen', 'quill'] },
+      { id: 'hotdog', tier: 'medium', label: 'Хот-дог', hint: 'в булочке с соусом', match: ['hotdog'] },
+      { id: 'balloon', tier: 'medium', label: 'Воздушный шарик', hint: 'один или связка', match: ['balloon'] },
+      { id: 'teapot', tier: 'medium', label: 'Чайник', hint: 'заварочный или кофейник', match: ['teapot', 'coffeepot'] },
+      { id: 'plate', tier: 'medium', label: 'Тарелка или миска', hint: 'пустая или с супом', match: ['plate', 'soup bowl', 'mixing bowl'] },
+      { id: 'flower', tier: 'medium', label: 'Ромашка или подсолнух', hint: 'крупный цветок или букет в вазе', match: ['daisy', 'sunflower', 'vase', 'pot', "yellow lady's slipper"] },
+
+      // Hard — редкие или эффектные находки
+      { id: 'piano', tier: 'hard', label: 'Пианино или рояль', hint: 'клавишный инструмент', match: ['grand piano', 'upright'] },
+      { id: 'violin', tier: 'hard', label: 'Скрипка или виолончель', hint: 'смычковый инструмент', match: ['violin', 'cello'] },
+      { id: 'sax', tier: 'hard', label: 'Саксофон или труба', hint: 'духовой инструмент', match: ['sax', 'cornet', 'french horn', 'trombone', 'flute', 'oboe'] },
+      { id: 'drum', tier: 'hard', label: 'Барабан', hint: 'барабанная установка или отдельный барабан', match: ['drum', 'drumstick', 'steel drum'] },
+      { id: 'airplane', tier: 'hard', label: 'Самолёт или вертолёт', hint: 'в небе или на земле', match: ['airliner', 'warplane', 'airship', 'helicopter', 'wing'] },
+      { id: 'ship', tier: 'hard', label: 'Корабль или парусник', hint: 'лодка, лайнер или яхта', match: ['container ship', 'liner', 'pirate', 'aircraft carrier', 'submarine', 'sailboat', 'catamaran', 'canoe', 'lifeboat', 'speedboat', 'gondola'] },
+      { id: 'lighthouse', tier: 'hard', label: 'Маяк', hint: 'прибрежная башня у моря', match: ['beacon'] },
+      { id: 'castle', tier: 'hard', label: 'Замок или дворец', hint: 'средневековая крепость или дворец', match: ['castle', 'palace', 'monastery'] },
+      { id: 'volcano', tier: 'hard', label: 'Вулкан', hint: 'действующий или потухший кратер', match: ['volcano'] },
+      { id: 'butterfly', tier: 'hard', label: 'Бабочка', hint: 'монарх или любая яркая бабочка', match: ['monarch', 'admiral', 'cabbage butterfly', 'sulphur butterfly', 'ringlet', 'lycaenid'] },
+      { id: 'spider', tier: 'hard', label: 'Паук', hint: 'тарантул, крестовик или другой', match: ['black widow', 'garden spider', 'barn spider', 'tarantula', 'wolf spider', 'orb-weaver', 'cross spider'] },
+      { id: 'shark', tier: 'hard', label: 'Акула или кит', hint: 'под водой или в океанариуме', match: ['great white shark', 'tiger shark', 'hammerhead', 'grey whale', 'killer whale'] },
+      { id: 'bigcat', tier: 'hard', label: 'Тигр, лев или леопард', hint: 'крупная дикая кошка', match: ['tiger', 'lion', 'leopard', 'jaguar', 'cheetah', 'snow leopard', 'cougar'] },
+      { id: 'bear', tier: 'hard', label: 'Панда или медведь', hint: 'бурый, белый или большая панда', match: ['giant panda', 'lesser panda', 'brown bear', 'american black bear', 'ice bear'] },
+      { id: 'elephant', tier: 'hard', label: 'Слон', hint: 'африканский или индийский', match: ['indian elephant', 'african elephant', 'tusker'] },
+      { id: 'penguin', tier: 'hard', label: 'Пингвин', hint: 'один или колония', match: ['king penguin'] },
+      { id: 'turtle', tier: 'hard', label: 'Черепаха', hint: 'морская или сухопутная', match: ['loggerhead', 'leatherback turtle', 'mud turtle', 'terrapin', 'box turtle'] },
+      { id: 'jellyfish', tier: 'hard', label: 'Медуза или морская звезда', hint: 'морской обитатель', match: ['jellyfish', 'starfish'] },
+      { id: 'crab', tier: 'hard', label: 'Краб или лобстер', hint: 'крупный план с клешнями', match: ['dungeness crab', 'rock crab', 'fiddler crab', 'king crab', 'american lobster', 'spiny lobster', 'crayfish'] },
+      { id: 'barbell', tier: 'hard', label: 'Штанга или гантель', hint: 'спортивный снаряд', match: ['barbell', 'dumbbell'] },
+      { id: 'compass', tier: 'hard', label: 'Компас', hint: 'туристический со стрелкой', match: ['magnetic compass'] },
+      { id: 'tent', tier: 'hard', label: 'Палатка', hint: 'туристическая на природе', match: ['mountain tent'] },
+      { id: 'ferris', tier: 'hard', label: 'Колесо обозрения', hint: 'парк аттракционов', match: ['ferris wheel'] },
+      { id: 'tank', tier: 'hard', label: 'Танк или космическая ракета', hint: 'техника крупным планом', match: ['tank', 'missile', 'space shuttle'] },
+      { id: 'goldfish', tier: 'hard', label: 'Золотая рыбка или рыба-клоун', hint: 'яркая аквариумная рыба', match: ['goldfish', 'anemone fish', 'lionfish', 'puffer'] },
+      { id: 'flamingo', tier: 'hard', label: 'Фламинго', hint: 'розовая птица у воды', match: ['flamingo'] },
+      { id: 'padlock', tier: 'hard', label: 'Навесной замок', hint: 'металлический или кодовый', match: ['padlock', 'combination lock', 'safe'] },
+    ];
+
+    // Перевод частых английских классов MobileNet на русский для красивого вывода
+    const EN_RU_DICT = {
+      'tabby': 'Полосатая кошка', 'tiger cat': 'Тигровый кот', 'persian cat': 'Персидская кошка',
+      'siamese cat': 'Сиамская кошка', 'egyptian cat': 'Египетская кошка', 'lynx': 'Рысь',
+      'golden retriever': 'Золотистый ретривер', 'labrador retriever': 'Лабрадор',
+      'german shepherd': 'Немецкая овчарка', 'siberian husky': 'Сибирский хаски',
+      'pug': 'Мопс', 'beagle': 'Бигль', 'chihuahua': 'Чихуахуа', 'pembroke': 'Вельш-корги',
+      'french bulldog': 'Французский бульдог', 'dalmatian': 'Далматин', 'poodle': 'Пудель',
+      'rottweiler': 'Ротвейлер', 'dachshund': 'Такса', 'samoyed': 'Самоед', 'pomeranian': 'Шпиц',
+      'coffee mug': 'Кофейная кружка', 'cup': 'Чашка', 'espresso': 'Эспрессо',
+      'teapot': 'Чайник', 'coffeepot': 'Кофейник', 'pitcher': 'Кувшин',
+      'computer keyboard': 'Клавиатура', 'typewriter keyboard': 'Клавиатура', 'space bar': 'Клавиатура (пробел)',
+      'mouse': 'Компьютерная мышь', 'laptop': 'Ноутбук', 'notebook': 'Ноутбук',
+      'monitor': 'Монитор', 'screen': 'Экран', 'television': 'Телевизор', 'desktop computer': 'Настольный ПК',
+      'cellular telephone': 'Смартфон / телефон', 'dial telephone': 'Телефон', 'ipod': 'Плеер / смартфон',
+      'book jacket': 'Обложка книги', 'comic book': 'Комикс', 'binder': 'Папка / книга', 'bookcase': 'Книжный шкаф',
+      'water bottle': 'Бутылка воды', 'wine bottle': 'Бутылка', 'pop bottle': 'Бутылка напитка', 'beer bottle': 'Бутылка',
+      'banana': 'Банан', 'granny smith': 'Зелёное яблоко', 'orange': 'Апельсин', 'lemon': 'Лимон',
+      'strawberry': 'Клубника', 'pineapple': 'Ананас', 'broccoli': 'Брокколи', 'bell pepper': 'Болгарский перец',
+      'pizza': 'Пицца', 'cheeseburger': 'Чизбургер', 'hotdog': 'Хот-дог', 'ice cream': 'Мороженое', 'ice lolly': 'Эскимо',
+      'french loaf': 'Багет / хлеб', 'bagel': 'Бублик / бейгл', 'pretzel': 'Крендель',
+      'analog clock': 'Аналоговые часы', 'wall clock': 'Настенные часы', 'digital clock': 'Цифровые часы',
+      'digital watch': 'Наручные часы', 'stopwatch': 'Секундомер', 'hourglass': 'Песочные часы',
+      'sunglasses': 'Солнцезащитные очки', 'sunglass': 'Очки', 'running shoe': 'Кроссовок',
+      'folding chair': 'Складной стул', 'rocking chair': 'Кресло-качалка', 'studio couch': 'Диван / кресло',
+      'remote control': 'Пульт ДУ', 'backpack': 'Рюкзак', 'table lamp': 'Настольная лампа', 'lampshade': 'Абажур',
+      'umbrella': 'Зонт', 'pillow': 'Подушка', 'mountain bike': 'Горный велосипед',
+      'sports car': 'Спорткар', 'convertible': 'Кабриолет', 'minivan': 'Минивэн', 'jeep': 'Внедорожник', 'limousine': 'Лимузин', 'cab': 'Такси',
+      'acoustic guitar': 'Акустическая гитара', 'electric guitar': 'Электрогитара', 'grand piano': 'Рояль', 'upright': 'Пианино',
+      'violin': 'Скрипка', 'cello': 'Виолончель', 'sax': 'Саксофон', 'drum': 'Барабан',
+      'toaster': 'Тостер', 'microwave': 'Микроволновка', 'refrigerator': 'Холодильник',
+      'soccer ball': 'Футбольный мяч', 'basketball': 'Баскетбольный мяч', 'volleyball': 'Волейбольный мяч', 'tennis ball': 'Теннисный мяч',
+      'reflex camera': 'Зеркальная камера', 'polaroid camera': 'Камера Polaroid', 'microphone': 'Микрофон',
+      'candle': 'Свеча', 'traffic light': 'Светофор', 'school bus': 'Школьный автобус', 'minibus': 'Автобус',
+      'mushroom': 'Гриб', 'agaric': 'Гриб', 'bolete': 'Белый гриб',
+      'ballpoint': 'Шариковая ручка', 'fountain pen': 'Перьевая ручка', 'balloon': 'Воздушный шарик',
+      'plate': 'Тарелка', 'soup bowl': 'Миска / тарелка', 'daisy': 'Ромашка', 'sunflower': 'Подсолнух', 'vase': 'Ваза',
+      'airliner': 'Пассажирский самолёт', 'warplane': 'Самолёт', 'helicopter': 'Вертолёт',
+      'sailboat': 'Парусник', 'liner': 'Лайнер', 'container ship': 'Корабль', 'submarine': 'Подводная лодка',
+      'beacon': 'Маяк', 'castle': 'Замок', 'palace': 'Дворец', 'volcano': 'Вулкан',
+      'monarch': 'Бабочка-монарх', 'tarantula': 'Тарантул', 'great white shark': 'Белая акула',
+      'killer whale': 'Косатка', 'tiger': 'Тигр', 'lion': 'Лев', 'leopard': 'Леопард', 'cheetah': 'Гепард',
+      'giant panda': 'Большая панда', 'brown bear': 'Бурый медведь', 'ice bear': 'Белый медведь',
+      'african elephant': 'Африканский слон', 'indian elephant': 'Индийский слон',
+      'king penguin': 'Пингвин', 'jellyfish': 'Медуза', 'starfish': 'Морская звезда',
+      'flamingo': 'Фламинго', 'goldfish': 'Золотая рыбка', 'anemone fish': 'Рыба-клоун',
+      'barbell': 'Штанга', 'dumbbell': 'Гантель', 'magnetic compass': 'Компас', 'mountain tent': 'Палатка',
+      'ferris wheel': 'Колесо обозрения', 'tank': 'Танк', 'space shuttle': 'Космический шаттл',
+      'padlock': 'Навесной замок', 'safe': 'Сейф',
+    };
+
+    function translateMobileNetLabel(raw) {
+      const parts = String(raw || '').toLowerCase().split(',').map((s) => s.trim());
+      for (const p of parts) {
+        if (EN_RU_DICT[p]) return `${EN_RU_DICT[p]} (${parts[0]})`;
+      }
+      return parts[0] || raw;
+    }
+
+    // ===== База условий для процедурного генератора: Steam =====
+    const STEAM_GENRES = [
+      { label: 'Экшен', match: ['экшен', 'action'] },
+      { label: 'Инди', match: ['инди', 'indie'] },
+      { label: 'Приключенческие игры', match: ['приключ', 'adventure'] },
+      { label: 'Ролевые игры (RPG)', match: ['ролев', 'rpg'] },
+      { label: 'Стратегии', match: ['стратег', 'strategy'] },
+      { label: 'Симуляторы', match: ['симулятор', 'simulation'] },
+      { label: 'Казуальные игры', match: ['казуальн', 'casual'] },
+      { label: 'Гонки', match: ['гонк', 'racing'] },
+      { label: 'Спортивные игры', match: ['спорт', 'sports'] },
+    ];
+
+    const STEAM_KEYWORDS = [
+      { label: 'выживание', stems: ['выжив', 'surviv'] },
+      { label: 'космос', stems: ['космос', 'космич', 'space', 'галактик'] },
+      { label: 'магия', stems: ['маги', 'колд', 'волшеб', 'magic'] },
+      { label: 'открытый мир', stems: ['открыт', 'open world'] },
+      { label: 'зомби', stems: ['зомби', 'zombie'] },
+      { label: 'головоломки', stems: ['головолом', 'puzzle'] },
+      { label: 'пиксель / ретро', stems: ['пиксель', 'pixel', 'ретро', 'retro'] },
+      { label: 'фэнтези', stems: ['фэнтез', 'fantasy', 'дракон'] },
+      { label: 'подземелья', stems: ['подземел', 'dungeon'] },
+      { label: 'рогалик (roguelike)', stems: ['рогалик', 'roguelike', 'roguelite'] },
+      { label: 'ужасы / хоррор', stems: ['хоррор', 'ужас', 'страх', 'horror'] },
+      { label: 'строительство / ферма', stems: ['стройте', 'строитель', 'ферм', 'craft', 'крафт'] },
+      { label: 'сюжет', stems: ['сюжет', 'истори', 'story'] },
+      { label: 'кооператив / друзья', stems: ['кооп', 'друзь', 'совместн', 'co-op'] },
+      { label: 'война / битвы', stems: ['войн', 'сраж', 'битв', 'war', 'battle'] },
+    ];
+
+    const STEAM_YEAR_RANGES = [
+      { label: 'вышла в 2020–2026 годах', min: 2020, max: 2026 },
+      { label: 'вышла в 2015–2019 годах', min: 2015, max: 2019 },
+      { label: 'вышла в 2010–2014 годах', min: 2010, max: 2014 },
+      { label: 'вышла до 2015 года', min: 1995, max: 2014 },
+      { label: 'вышла в 2018–2024 годах', min: 2018, max: 2024 },
+    ];
+
+    const STEAM_EXTRAS = [
+      { id: 'achievements', label: 'Есть достижения Steam', check: (d) => (d.categories || []).some((c) => /достиж|achievement/i.test(c.description)) },
+      { id: 'mac', label: 'Поддерживает macOS', check: (d) => Boolean(d.platforms && d.platforms.mac) },
+      { id: 'linux', label: 'Поддерживает Linux', check: (d) => Boolean(d.platforms && d.platforms.linux) },
+      { id: 'single', label: 'Есть одиночный режим', check: (d) => (d.categories || []).some((c) => /одного|single-player/i.test(c.description)) },
+      { id: 'multi', label: 'Есть мультиплеер или кооператив', check: (d) => (d.categories || []).some((c) => /нескольк|кооп|multi-player|co-op/i.test(c.description)) },
+    ];
+
+    // ===== Таблица лидеров (localStorage + заготовка под облако) =====
+    // Заполняется только реальными результатами игроков по мере прохождения.
+    const Leaderboard = {
+      load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.leaderboard);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          // Удаляем старые предзаполненные демо-записи, если они успели сохраниться ранее
+          const realOnly = parsed.filter((r) => r && typeof r.id === 'string' && !r.id.startsWith('seed'));
+          if (realOnly.length !== parsed.length) {
+            localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(realOnly));
+          }
+          return realOnly;
+        } catch {
+          return [];
+        }
+      },
+      save(entry) {
+        const list = this.load();
+        list.push(entry);
+        list.sort((a, b) => b.score - a.score || b.level - a.level);
+        const trimmed = list.slice(0, 60);
+        try {
+          localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(trimmed));
+        } catch { /* ignore quota */ }
+        // TODO (Онлайн): if (CLOUD_CONFIG.enabled) { sendToCloud(entry); }
+        const rankInAll = trimmed.findIndex((x) => x.id === entry.id) + 1;
+        return { rank: rankInAll, inTop10: rankInAll > 0 && rankInAll <= 10 };
+      },
+      top(filter = 'all', limit = 10) {
+        const list = this.load();
+        const filtered = filter === 'all' ? list : list.filter((r) => r.mode === filter);
+        return filtered.sort((a, b) => b.score - a.score || b.level - a.level).slice(0, limit);
+      },
+      playerBest(name) {
+        if (!name) return null;
+        const n = name.trim().toLowerCase();
+        const matches = this.load().filter((r) => r.name.trim().toLowerCase() === n);
+        if (!matches.length) return null;
+        return matches.sort((a, b) => b.score - a.score)[0];
+      },
+    };
+
+    // ===== Состояние игры =====
+    const state = {
+      screen: 'menu', // 'menu' | 'playing' | 'gameover'
+      selectedMode: 'wiki',
+      nickname: localStorage.getItem(STORAGE_KEYS.nickname) || '',
+      level: 1,
+      score: 0,
+      lives: 3,
+      maxLives: 3,
+      skipsLeft: 1,
+      streak: 0,
+      bestStreak: 0,
+      levelsCleared: 0,
+      timeLeft: 120,
+      timeTotal: 120,
+      timerId: null,
+      roundLocked: false,
+      verifying: false,
+      exitArmed: false,
+      exitArmTimer: null,
+      currentTask: null,
+      usedTaskKeys: new Set(),
+      lastEntryId: null,
+      lbFilter: 'all',
+      mobilenetModel: null,
+      mobilenetLoading: null,
+      photoUrl: null,
+    };
+
+    function getDifficulty(level) {
+      if (level <= 3) return { tier: 'easy', label: 'Лёгкий', time: 120, css: 'diff-easy' };
+      if (level <= 7) return { tier: 'medium', label: 'Средний', time: 90, css: 'diff-medium' };
+      return { tier: 'hard', label: 'Хардкор', time: 60, css: 'diff-hard' };
+    }
+
+    function getComboMultiplier(streak) {
+      if (streak >= 5) return 3;
+      if (streak >= 3) return 2;
+      if (streak >= 2) return 1.5;
+      return 1;
+    }
+
+    // ===== Процедурные генераторы заданий =====
+    function generateWikiTask(diff) {
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const theme = pick(WIKI_THEMES);
+        const [kw1, kw2] = pickN(theme.keywords, 2);
+        const conditions = [
+          {
+            id: 'kw1',
+            text: `Статья содержит слово «${kw1.label}» (в любой форме)`,
+            type: 'keyword',
+            stems: kw1.stems,
+            status: 'pending',
+            detail: '',
+          },
+        ];
+
+        const signatureParts = ['wiki', theme.name, kw1.label];
+
+        if (diff.tier === 'medium') {
+          const useYear = Math.random() < 0.45;
+          if (useYear) {
+            const yr = pick(theme.years);
+            conditions.push({
+              id: 'yr',
+              text: `В тексте ${yr.label}`,
+              type: 'year',
+              min: yr.min,
+              max: yr.max,
+              status: 'pending',
+              detail: '',
+            });
+            signatureParts.push(`yr:${yr.min}-${yr.max}`);
+          } else if (Math.random() < 0.65) {
+            conditions.push({
+              id: 'kw2',
+              text: `Также упоминается «${kw2.label}»`,
+              type: 'keyword',
+              stems: kw2.stems,
+              status: 'pending',
+              detail: '',
+            });
+            signatureParts.push(kw2.label);
+          } else {
+            const minLen = pick([3500, 4500, 5500]);
+            conditions.push({
+              id: 'len',
+              text: `Объём статьи не меньше ${formatNumber(minLen)} символов`,
+              type: 'length',
+              minLen,
+              status: 'pending',
+              detail: '',
+            });
+            signatureParts.push(`len:${minLen}`);
+          }
+        } else if (diff.tier === 'hard') {
+          const yr = pick(theme.years);
+          const minLen = pick([6000, 8000, 10000]);
+          conditions.push({
+            id: 'kw2',
+            text: `Также упоминается «${kw2.label}»`,
+            type: 'keyword',
+            stems: kw2.stems,
+            status: 'pending',
+            detail: '',
+          });
+          if (Math.random() < 0.5) {
+            conditions.push({
+              id: 'yr',
+              text: `В тексте ${yr.label}`,
+              type: 'year',
+              min: yr.min,
+              max: yr.max,
+              status: 'pending',
+              detail: '',
+            });
+            signatureParts.push(kw2.label, `yr:${yr.min}`);
+          } else {
+            conditions.push({
+              id: 'len',
+              text: `Объём статьи не меньше ${formatNumber(minLen)} символов`,
+              type: 'length',
+              minLen,
+              status: 'pending',
+              detail: '',
+            });
+            signatureParts.push(kw2.label, `len:${minLen}`);
+          }
+        }
+
+        const key = signatureParts.join('|');
+        if (!state.usedTaskKeys.has(key) || attempt === 29) {
+          state.usedTaskKeys.add(key);
+          const searchQuery = encodeURIComponent(diff.tier === 'easy' ? kw1.label : `${kw1.label} ${kw2 ? kw2.label : ''}`);
+          return {
+            mode: 'wiki',
+            key,
+            kicker: `Поиск страницы · Тема: ${theme.name}`,
+            ruleHint: 'ru.wikipedia.org',
+            title: diff.tier === 'easy'
+              ? `Найди статью в Википедии про «${kw1.label}»`
+              : `Подбери статью из темы «${theme.name}»`,
+            tip: 'Подходит любая полноценная статья (не страница неоднозначности). Ссылки копируй из адресной строки.',
+            extUrl: `https://ru.wikipedia.org/w/index.php?search=${searchQuery}`,
+            extLabel: 'Открыть поиск Википедии',
+            placeholder: 'https://ru.wikipedia.org/wiki/...',
+            conditions,
+          };
+        }
+      }
+    }
+
+    function generatePhotoTask(diff) {
+      let pool = PHOTO_TARGETS.filter((t) => t.tier === diff.tier);
+      if (diff.tier === 'medium') {
+        pool = PHOTO_TARGETS.filter((t) => t.tier === 'medium' || t.tier === 'easy');
+      }
+      const unused = pool.filter((t) => !state.usedTaskKeys.has(`photo|${t.id}`));
+      const target = pick(unused.length ? unused : pool);
+      state.usedTaskKeys.add(`photo|${target.id}`);
+
+      const minProb = diff.tier === 'easy' ? 0.14 : diff.tier === 'medium' ? 0.25 : 0.30;
+      const topK = diff.tier === 'easy' ? 5 : diff.tier === 'medium' ? 3 : 2;
+
+      const conditions = [
+        {
+          id: 'obj',
+          text: `На фото должен быть объект: «${target.label}» (${target.hint})`,
+          status: 'pending',
+          detail: '',
+        },
+      ];
+      if (diff.tier === 'medium' || diff.tier === 'hard') {
+        conditions.push({
+          id: 'conf',
+          text: `Нейросеть должна найти его в Топ-${topK} с уверенностью от ${Math.round(minProb * 100)}%`,
+          status: 'pending',
+          detail: '',
+        });
+      }
+
+      return {
+        mode: 'photo',
+        key: `photo|${target.id}`,
+        kicker: 'Фото-охота · Нейросеть MobileNet',
+        ruleHint: `Топ-${topK} · от ${Math.round(minProb * 100)}%`,
+        title: `Покажи нейросети: ${target.label}`,
+        tip: 'Можно сфотографировать предмет рядом или вставить картинку из интернета с помощью Ctrl+V.',
+        extUrl: `https://yandex.ru/images/search?text=${encodeURIComponent(target.label)}`,
+        extLabel: 'Найти фото для примера',
+        target,
+        minProb,
+        topK,
+        conditions,
+      };
+    }
+
+    function generateSteamTask(diff) {
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const genre = pick(STEAM_GENRES);
+        const kw = pick(STEAM_KEYWORDS);
+        const yr = pick(STEAM_YEAR_RANGES);
+        const extra = pick(STEAM_EXTRAS);
+        const isFreeChoice = pick(['free', 'paid', 'budget']);
+
+        const conditions = [];
+        const sig = ['steam', genre.label];
+
+        if (diff.tier === 'easy') {
+          if (Math.random() < 0.65) {
+            conditions.push({
+              id: 'genre',
+              text: `Жанр игры: «${genre.label}»`,
+              type: 'genre',
+              match: genre.match,
+              status: 'pending',
+              detail: '',
+            });
+          } else {
+            const wantFree = Math.random() < 0.5;
+            conditions.push({
+              id: 'price',
+              text: wantFree ? 'Игра бесплатная (Free-to-Play)' : 'Игра платная',
+              type: 'price',
+              mode: wantFree ? 'free' : 'paid',
+              status: 'pending',
+              detail: '',
+            });
+            sig.push(wantFree ? 'free' : 'paid');
+          }
+        } else if (diff.tier === 'medium') {
+          conditions.push({
+            id: 'genre',
+            text: `Жанр игры: «${genre.label}»`,
+            type: 'genre',
+            match: genre.match,
+            status: 'pending',
+            detail: '',
+          });
+          if (Math.random() < 0.5) {
+            conditions.push({
+              id: 'price',
+              text: isFreeChoice === 'free' ? 'Игра бесплатная (Free-to-Play)' : 'Игра платная',
+              type: 'price',
+              mode: isFreeChoice === 'free' ? 'free' : 'paid',
+              status: 'pending',
+              detail: '',
+            });
+            sig.push(isFreeChoice);
+          } else {
+            conditions.push({
+              id: 'kw',
+              text: `В описании упоминается «${kw.label}»`,
+              type: 'keyword',
+              stems: kw.stems,
+              status: 'pending',
+              detail: '',
+            });
+            sig.push(kw.label);
+          }
+        } else {
+          conditions.push({
+            id: 'genre',
+            text: `Жанр игры: «${genre.label}»`,
+            type: 'genre',
+            match: genre.match,
+            status: 'pending',
+            detail: '',
+          });
+          if (Math.random() < 0.5) {
+            conditions.push({
+              id: 'year',
+              text: `Игра ${yr.label}`,
+              type: 'year',
+              min: yr.min,
+              max: yr.max,
+              status: 'pending',
+              detail: '',
+            });
+            sig.push(`yr:${yr.min}`);
+          } else {
+            conditions.push({
+              id: 'price',
+              text: isFreeChoice === 'free' ? 'Игра бесплатная (Free-to-Play)' : 'Игра платная',
+              type: 'price',
+              mode: isFreeChoice === 'free' ? 'free' : 'paid',
+              status: 'pending',
+              detail: '',
+            });
+            sig.push(isFreeChoice);
+          }
+          if (Math.random() < 0.55) {
+            conditions.push({
+              id: 'kw',
+              text: `В описании упоминается «${kw.label}»`,
+              type: 'keyword',
+              stems: kw.stems,
+              status: 'pending',
+              detail: '',
+            });
+            sig.push(kw.label);
+          } else {
+            conditions.push({
+              id: 'extra',
+              text: extra.label,
+              type: 'extra',
+              extraId: extra.id,
+              status: 'pending',
+              detail: '',
+            });
+            sig.push(extra.id);
+          }
+        }
+
+        const key = sig.join('|');
+        if (!state.usedTaskKeys.has(key) || attempt === 29) {
+          state.usedTaskKeys.add(key);
+          const storeQuery = encodeURIComponent(genre.label.replace(/\s*\(.+\)/, ''));
+          return {
+            mode: 'steam',
+            key,
+            kicker: 'Охота за играми · Steam и Epic Games',
+            ruleHint: 'Steam · Epic Games',
+            title: diff.tier === 'easy'
+              ? 'Найди подходящую игру в Steam или Epic Games'
+              : `Подбери игру в Steam или Epic Games (${genre.label})`,
+            tip: 'Подходят ссылки из Steam (/app/ID/) и Epic Games (/p/название). DLC и демо не засчитываются.',
+            extUrl: `https://store.steampowered.com/search/?term=${storeQuery}&l=russian`,
+            extLabel: 'Поиск в Steam',
+            extUrl2: `https://store.epicgames.com/ru/browse?q=${storeQuery}`,
+            extLabel2: 'Поиск в Epic Games',
+            placeholder: 'https://store.steampowered.com/app/730/... или store.epicgames.com/p/...',
+            conditions,
+          };
+        }
+      }
+    }
+
+    function createTaskForLevel(level, selectedMode) {
+      const diff = getDifficulty(level);
+      let activeMode = selectedMode;
+      if (selectedMode === 'mixed') {
+        const pool = ['wiki', 'photo', 'steam'];
+        // Стараемся не повторять один и тот же режим 2 раза подряд
+        const prevMode = state.currentTask ? state.currentTask.mode : null;
+        const candidates = pool.filter((m) => m !== prevMode);
+        activeMode = pick(candidates.length ? candidates : pool);
+      }
+      if (activeMode === 'wiki') return generateWikiTask(diff);
+      if (activeMode === 'photo') return generatePhotoTask(diff);
+      return generateSteamTask(diff);
+    }
+
+    // ===== Рендер интерфейса =====
+    function showScreen(name) {
+      state.screen = name;
+      $('screenMenu').classList.toggle('hidden', name !== 'menu');
+      $('screenGame').classList.toggle('hidden', name !== 'playing');
+      $('screenGameOver').classList.toggle('hidden', name !== 'gameover');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updatePlayerHeaderUI() {
+      const nick = $('inputNickname').value.trim();
+      const first = (nick || 'И').charAt(0).toUpperCase();
+      $('playerAvatar').textContent = first;
+      const best = Leaderboard.playerBest(nick);
+      $('playerBestHint').textContent = best ? `Рекорд: ${formatNumber(best.score)}` : '';
+    }
+
+    function renderHearts() {
+      const host = $('hudHearts');
+      host.innerHTML = '';
+      for (let i = 0; i < state.maxLives; i++) {
+        const lost = i >= state.lives;
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', lost ? 'none' : 'currentColor');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('class', `heart${lost ? ' lost' : ''}`);
+        svg.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z');
+        svg.appendChild(path);
+        host.appendChild(svg);
+      }
+      host.setAttribute('aria-label', `Жизни: ${state.lives} из ${state.maxLives}`);
+    }
+
+    function renderHUD() {
+      const diff = getDifficulty(state.level);
+      $('hudLevel').textContent = `Уровень ${state.level}`;
+      const diffEl = $('hudDifficulty');
+      diffEl.textContent = `${diff.label} · ${diff.time} сек`;
+      diffEl.className = `diff-label ${diff.css}`;
+      $('hudScore').textContent = formatNumber(state.score);
+      renderHearts();
+
+      const mult = getComboMultiplier(state.streak);
+      const comboWrap = $('hudComboWrap');
+      if (mult > 1) {
+        comboWrap.classList.remove('hidden');
+        $('hudCombo').textContent = `×${mult}`;
+      } else {
+        comboWrap.classList.add('hidden');
+      }
+
+      const skipBtn = $('btnSkipRound');
+      skipBtn.textContent = `Пропустить задание (−150 очков) · ${state.skipsLeft}/1`;
+      skipBtn.disabled = state.skipsLeft <= 0 || state.roundLocked || state.verifying;
+    }
+
+    function renderTimer() {
+      const el = $('hudTimer');
+      const fill = $('timerBarFill');
+      el.textContent = formatClock(state.timeLeft);
+      const ratio = state.timeTotal > 0 ? Math.max(0, state.timeLeft / state.timeTotal) : 0;
+      fill.style.transform = `scaleX(${ratio})`;
+
+      el.classList.remove('warning', 'danger');
+      fill.classList.remove('warning', 'danger');
+      if (state.timeLeft <= 15) {
+        el.classList.add('danger');
+        fill.classList.add('danger');
+      } else if (state.timeLeft <= 30) {
+        el.classList.add('warning');
+        fill.classList.add('warning');
+      }
+    }
+
+    function renderConditions() {
+      const list = $('conditionsList');
+      list.innerHTML = '';
+      if (!state.currentTask) return;
+      for (const c of state.currentTask.conditions) {
+        const li = document.createElement('li');
+        li.className = `condition-item${c.status === 'pass' ? ' pass' : c.status === 'fail' ? ' fail' : ''}`;
+
+        const icon = document.createElement('span');
+        icon.className = 'cond-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        if (c.status === 'pass') {
+          icon.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        } else if (c.status === 'fail') {
+          icon.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+        } else {
+          icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"></circle></svg>';
+        }
+
+        const body = document.createElement('div');
+        body.className = 'cond-text';
+        body.textContent = c.text;
+        if (c.detail) {
+          const det = document.createElement('span');
+          det.className = 'cond-detail';
+          det.textContent = c.detail;
+          body.appendChild(det);
+        }
+
+        li.appendChild(icon);
+        li.appendChild(body);
+        list.appendChild(li);
+      }
+    }
+
+    function showFeedback(kind, title, desc, actionBtn = null) {
+      const banner = $('feedbackBanner');
+      banner.className = `feedback-banner ${kind}`;
+      $('feedbackTitle').textContent = title;
+      $('feedbackDesc').textContent = desc;
+      const slot = $('feedbackActionSlot');
+      slot.innerHTML = '';
+      if (actionBtn) slot.appendChild(actionBtn);
+      banner.classList.remove('hidden');
+    }
+
+    function hideFeedback() {
+      $('feedbackBanner').classList.add('hidden');
+      $('feedbackActionSlot').innerHTML = '';
+    }
+
+    function renderMission() {
+      const task = state.currentTask;
+      if (!task) return;
+      const meta = MODE_META[task.mode];
+      const labelEl = $('missionModeLabel');
+      labelEl.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.className = meta.accentClass;
+      strong.textContent = task.kicker;
+      labelEl.appendChild(strong);
+
+      $('missionRuleHint').textContent = task.ruleHint;
+      $('missionTitle').textContent = task.title;
+      $('missionTip').textContent = task.tip;
+
+      const extLink = $('missionExtLink');
+      extLink.href = task.extUrl;
+      extLink.querySelector('span').textContent = task.extLabel;
+
+      const extLink2 = $('missionExtLink2');
+      if (task.extUrl2) {
+        extLink2.href = task.extUrl2;
+        extLink2.querySelector('span').textContent = task.extLabel2 || 'Открыть поиск';
+        extLink2.classList.remove('hidden');
+      } else {
+        extLink2.classList.add('hidden');
+      }
+
+      renderConditions();
+      hideFeedback();
+      $('urlResultPreview').innerHTML = '';
+
+      const isPhoto = task.mode === 'photo';
+      $('panelUrlInput').classList.toggle('hidden', isPhoto);
+      $('panelPhotoInput').classList.toggle('hidden', !isPhoto);
+
+      if (!isPhoto) {
+        const inp = $('inputUrlAnswer');
+        inp.value = '';
+        inp.placeholder = task.placeholder;
+        inp.disabled = false;
+        $('btnVerifyUrl').disabled = false;
+        $('btnVerifyUrl').textContent = 'Проверить';
+        setTimeout(() => inp.focus(), 60);
+      } else {
+        resetPhotoView();
+        ensureMobileNetLoaded();
+      }
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      renderTimer();
+      state.timerId = setInterval(() => {
+        if (state.screen !== 'playing' || state.roundLocked || state.verifying) return;
+        state.timeLeft -= 1;
+        if (state.timeLeft <= 5 && state.timeLeft > 0) SoundFX.tick();
+        renderTimer();
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          handleRoundTimeout();
+        }
+      }, 1000);
+    }
+
+    function startNewGame() {
+      SoundFX.click();
+      const rawNick = $('inputNickname').value.trim();
+      if (!rawNick) {
+        showToast('Введи никнейм, чтобы попасть в таблицу лидеров');
+        $('inputNickname').focus();
+        return;
+      }
+      state.nickname = rawNick.slice(0, 20);
+      localStorage.setItem(STORAGE_KEYS.nickname, state.nickname);
+
+      state.level = 1;
+      state.score = 0;
+      state.lives = state.maxLives;
+      state.skipsLeft = 1;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.levelsCleared = 0;
+      state.usedTaskKeys.clear();
+      state.roundLocked = false;
+      state.verifying = false;
+      state.exitArmed = false;
+      $('exitConfirmSlot').textContent = '';
+
+      showScreen('playing');
+      loadNextRound();
+    }
+
+    function loadNextRound() {
+      stopTimer();
+      state.roundLocked = false;
+      state.verifying = false;
+      const diff = getDifficulty(state.level);
+      state.timeTotal = diff.time;
+      state.timeLeft = diff.time;
+      state.currentTask = createTaskForLevel(state.level, state.selectedMode);
+      renderHUD();
+      renderMission();
+      startTimer();
+    }
+
+    function awardRoundWin(summaryText) {
+      stopTimer();
+      state.roundLocked = true;
+      state.streak += 1;
+      state.bestStreak = Math.max(state.bestStreak, state.streak);
+      state.levelsCleared += 1;
+
+      const mult = getComboMultiplier(state.streak);
+      const basePoints = 150 + (state.level - 1) * 35;
+      const speedBonus = Math.round(state.timeLeft * 3);
+      const gained = Math.round((basePoints + speedBonus) * mult);
+      state.score += gained;
+
+      SoundFX.success();
+      renderHUD();
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'btn btn-success';
+      nextBtn.textContent = 'Следующий уровень →';
+      nextBtn.addEventListener('click', () => {
+        SoundFX.click();
+        state.level += 1;
+        loadNextRound();
+      });
+
+      const bonusLine = mult > 1
+        ? `+${formatNumber(gained)} очков (база ${basePoints}, время +${speedBonus}, комбо ×${mult})`
+        : `+${formatNumber(gained)} очков (база ${basePoints}, бонус скорости +${speedBonus})`;
+      showFeedback('success', summaryText || 'Отлично, задание выполнено!', bonusLine, nextBtn);
+
+      $('inputUrlAnswer').disabled = true;
+      $('btnVerifyUrl').disabled = true;
+      setTimeout(() => nextBtn.focus(), 40);
+    }
+
+    function penalizeLife(title, desc) {
+      state.lives = Math.max(0, state.lives - 1);
+      state.streak = 0;
+      SoundFX.error();
+      renderHUD();
+
+      if (state.lives <= 0) {
+        stopTimer();
+        state.roundLocked = true;
+        showFeedback('error', title, `${desc} Жизни закончились.`);
+        setTimeout(() => finishGame(), 1300);
+        return true;
+      }
+      showFeedback('error', title, `${desc} Осталось жизней: ${state.lives}.`);
+      return false;
+    }
+
+    function handleRoundTimeout() {
+      const dead = penalizeLife('Время вышло!', 'Не успели найти подходящий ответ.');
+      if (!dead) {
+        state.roundLocked = true;
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'btn btn-primary';
+        retryBtn.textContent = 'Новое задание';
+        retryBtn.addEventListener('click', () => {
+          SoundFX.click();
+          loadNextRound();
+        });
+        $('feedbackActionSlot').appendChild(retryBtn);
+      }
+    }
+
+    function handleSkipRound() {
+      if (state.skipsLeft <= 0 || state.roundLocked || state.verifying) return;
+      SoundFX.skip();
+      stopTimer();
+      state.skipsLeft -= 1;
+      state.score = Math.max(0, state.score - 150);
+      state.streak = 0;
+      showToast('Задание пропущено (−150 очков)');
+      loadNextRound();
+    }
+
+    function finishGame() {
+      stopTimer();
+      SoundFX.gameOver();
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ru-RU');
+      const entry = {
+        id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        name: state.nickname || 'Игрок',
+        mode: state.selectedMode,
+        level: state.levelsCleared,
+        score: state.score,
+        date: dateStr,
+      };
+      state.lastEntryId = entry.id;
+      const result = state.score > 0 ? Leaderboard.save(entry) : { rank: 0, inTop10: false };
+
+      $('goModeLabel').textContent = MODE_META[state.selectedMode].label;
+      $('goScore').textContent = formatNumber(state.score);
+      $('goLevel').textContent = String(state.levelsCleared);
+      $('goCombo').textContent = `×${getComboMultiplier(state.bestStreak)}`;
+      $('shareBtnLabel').textContent = 'Поделиться результатом';
+
+      const rankNote = $('goRankNote');
+      if (result.inTop10) {
+        rankNote.textContent = `Новый рекорд! Ты на #${result.rank} месте в общем Топ-10.`;
+        rankNote.style.color = 'var(--accent-emerald)';
+      } else if (state.score > 0) {
+        rankNote.textContent = `Результат сохранён в локальную таблицу лидеров (#${result.rank}).`;
+        rankNote.style.color = 'var(--text-secondary)';
+      } else {
+        rankNote.textContent = 'В этот раз без очков — попробуй ещё раз!';
+        rankNote.style.color = 'var(--text-secondary)';
+      }
+
+      showScreen('gameover');
+    }
+
+    // ===== Проверка 1: Википедия API =====
+    function parseWikiTitle(rawUrl) {
+      let url;
+      try {
+        url = new URL(rawUrl.trim());
+      } catch {
+        return { error: 'Похоже, это не ссылка. Скопируй полный адрес с https://ru.wikipedia.org/wiki/...' };
+      }
+      if (!/^ru(\.m)?\.wikipedia\.org$/i.test(url.hostname)) {
+        return { error: 'Нужна ссылка именно на русскую Википедию (ru.wikipedia.org).' };
+      }
+      const match = url.pathname.match(/^\/wiki\/(.+)$/i);
+      if (!match) {
+        return { error: 'Ссылка должна вести на конкретную статью (/wiki/Название).' };
+      }
+      try {
+        const decoded = decodeURIComponent(match[1]).replace(/_/g, ' ').trim();
+        if (!decoded) return { error: 'Не удалось прочитать название статьи из ссылки.' };
+        return { title: decoded };
+      } catch {
+        return { error: 'Некорректная кодировка в ссылке Википедии.' };
+      }
+    }
+
+    async function verifyWiki(rawUrl) {
+      const parsed = parseWikiTitle(rawUrl);
+      if (parsed.error) {
+        showFeedback('info', 'Проверь ссылку', parsed.error);
+        return;
+      }
+      const apiUrl = `https://ru.wikipedia.org/w/api.php?origin=*&action=query&prop=extracts|info|pageprops&explaintext=1&exlimit=1&redirects=1&inprop=url&format=json&titles=${encodeURIComponent(parsed.title)}`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const pages = (data.query && data.query.pages) || {};
+      const page = Object.values(pages)[0];
+
+      if (!page || page.missing !== undefined || !page.extract) {
+        penalizeLife('Статья не найдена', 'В русской Википедии нет такой статьи или в ней нет текста.');
+        return;
+      }
+      if (page.pageprops && page.pageprops.disambiguation !== undefined) {
+        showFeedback('info', 'Это страница неоднозначности', 'Выбери конкретную статью из списка значений — жизнь не списана.');
+        return;
+      }
+
+      const text = page.extract;
+      const lowerText = text.toLowerCase();
+      const textLen = text.length;
+      if (textLen < 250) {
+        showFeedback('info', 'Статья слишком короткая', 'Это крошечная заглушка. Найди полноценную статью — жизнь не списана.');
+        return;
+      }
+
+      const years = [...text.matchAll(/\b(1[0-9]{3}|20[0-2][0-9])\b/g)].map((m) => Number(m[1]));
+
+      let allOk = true;
+      for (const cond of state.currentTask.conditions) {
+        if (cond.type === 'keyword') {
+          const foundStem = cond.stems.find((st) => lowerText.includes(st.toLowerCase()));
+          if (foundStem) {
+            cond.status = 'pass';
+            cond.detail = `Найдено в тексте статьи «${page.title}»`;
+          } else {
+            cond.status = 'fail';
+            cond.detail = 'Такое слово не встречается в тексте статьи';
+            allOk = false;
+          }
+        } else if (cond.type === 'year') {
+          const hit = years.find((y) => y >= cond.min && y <= cond.max);
+          if (hit) {
+            cond.status = 'pass';
+            cond.detail = `Найден год: ${hit}`;
+          } else {
+            cond.status = 'fail';
+            cond.detail = `Подходящий год (${cond.min}–${cond.max}) не найден`;
+            allOk = false;
+          }
+        } else if (cond.type === 'length') {
+          if (textLen >= cond.minLen) {
+            cond.status = 'pass';
+            cond.detail = `Объём статьи: ${formatNumber(textLen)} символов`;
+          } else {
+            cond.status = 'fail';
+            cond.detail = `Сейчас ${formatNumber(textLen)} из ${formatNumber(cond.minLen)} символов`;
+            allOk = false;
+          }
+        }
+      }
+
+      renderConditions();
+      renderWikiPreview(page.title, textLen, text.slice(0, 220));
+
+      if (allOk) {
+        const praise = pick(['В яблочко!', 'Красиво нашёл!', 'Есть попадание!', 'Чётко!', 'Отличный улов!']);
+        awardRoundWin(`${praise} «${page.title}»`);
+      } else {
+        penalizeLife('Чуть-чуть не сошлось', `В статье «${page.title}» не нашлись все нужные пункты.`);
+      }
+    }
+
+    function renderWikiPreview(title, len, snippet) {
+      const box = $('urlResultPreview');
+      box.innerHTML = '';
+      const wrap = document.createElement('div');
+      wrap.className = 'result-preview';
+      const body = document.createElement('div');
+      body.className = 'result-body';
+      const h = document.createElement('p');
+      h.className = 'result-title';
+      h.textContent = title;
+      const meta = document.createElement('p');
+      meta.className = 'result-meta';
+      meta.textContent = `Википедия · ${formatNumber(len)} символов`;
+      const snip = document.createElement('p');
+      snip.className = 'result-snippet';
+      snip.textContent = `${snippet.replace(/\s+/g, ' ').trim()}…`;
+      body.append(h, meta, snip);
+      wrap.appendChild(body);
+      box.appendChild(wrap);
+    }
+
+    // ===== Проверка 2: Steam и Epic Games Store через каскад CORS-прокси =====
+    function parseGameUrl(raw) {
+      const trimmed = String(raw || '').trim();
+      if (/^\d{3,10}$/.test(trimmed)) return { store: 'steam', appId: trimmed };
+      let url;
+      try {
+        url = new URL(trimmed);
+      } catch {
+        return { error: 'Вставь ссылку из Steam (store.steampowered.com/app/ID/) или Epic Games (store.epicgames.com/p/название).' };
+      }
+      const host = url.hostname.toLowerCase();
+      if (/steampowered\.com$/.test(host)) {
+        const m = url.pathname.match(/\/app\/(\d+)/i);
+        if (!m) return { error: 'В ссылке Steam не найден ID игры (/app/ЧИСЛО/).' };
+        return { store: 'steam', appId: m[1] };
+      }
+      if (/epicgames\.com$/.test(host)) {
+        const m = url.pathname.match(/\/p\/([^/?#]+)/i);
+        if (!m) return { error: 'В ссылке Epic Games не найдено название игры (/p/название).' };
+        try {
+          return { store: 'epic', slug: decodeURIComponent(m[1]).toLowerCase() };
+        } catch {
+          return { store: 'epic', slug: m[1].toLowerCase() };
+        }
+      }
+      return { error: 'Нужна ссылка из Steam (store.steampowered.com) или Epic Games Store (store.epicgames.com).' };
+    }
+
+    async function fetchWithTimeout(url, ms = 9000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.text();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function fetchJsonViaProxies(target, validator = null) {
+      const proxies = [
+        async () => {
+          const text = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(target)}`);
+          const wrap = JSON.parse(text);
+          if (!wrap || !wrap.contents) throw new Error('empty allorigins');
+          return JSON.parse(wrap.contents);
+        },
+        async () => {
+          const text = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`);
+          return JSON.parse(text);
+        },
+        async () => {
+          const text = await fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(target)}`);
+          return JSON.parse(text);
+        },
+      ];
+      let lastErr = null;
+      for (const fn of proxies) {
+        try {
+          const json = await fn();
+          if (!validator || validator(json)) return json;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error('Все публичные прокси недоступны');
+    }
+
+    async function fetchSteamGame(appId) {
+      const target = `https://store.steampowered.com/api/appdetails?appids=${encodeURIComponent(appId)}&l=russian&cc=ru`;
+      const json = await fetchJsonViaProxies(target, (j) => Boolean(j && j[appId]));
+      const payload = json[appId];
+      if (!payload || !payload.success || !payload.data) {
+        return { notFound: `Steam не вернул карточку для ID ${appId}. Возможно, игра удалена или ограничена в регионе.` };
+      }
+      const d = payload.data;
+      if (d.type && d.type !== 'game') {
+        return { notGame: `Тип страницы: «${d.type}». Нужна именно игра, а не DLC, демо или саундтрек.` };
+      }
+      const genres = (d.genres || []).map((g) => g.description || '').filter(Boolean);
+      const descText = stripHtml([d.short_description, d.about_the_game, d.detailed_description].join(' '));
+      const releaseStr = (d.release_date && d.release_date.date) || '';
+      const yearMatch = releaseStr.match(/\b(19\d{2}|20\d{2})\b/);
+      const isFree = Boolean(d.is_free);
+      const priceLabel = isFree
+        ? 'Бесплатно'
+        : (d.price_overview && d.price_overview.final_formatted) || 'Платная (цена скрыта в регионе)';
+      const cats = (d.categories || []).map((c) => c.description || '');
+      return {
+        storeName: 'Steam',
+        name: d.name || 'Игра Steam',
+        image: d.header_image || '',
+        genres,
+        descText,
+        releaseStr,
+        releaseYear: yearMatch ? Number(yearMatch[1]) : null,
+        isFree,
+        priceLabel,
+        hasAchievements: cats.some((c) => /достиж|achievement/i.test(c)),
+        supportsMac: Boolean(d.platforms && d.platforms.mac),
+        supportsLinux: Boolean(d.platforms && d.platforms.linux),
+        hasSingle: cats.some((c) => /одного|single-player/i.test(c)),
+        hasMulti: cats.some((c) => /нескольк|кооп|multi-player|co-op/i.test(c)),
+      };
+    }
+
+    async function fetchEpicContentJson(slug) {
+      const candidates = [slug];
+      if (slug.includes('--')) candidates.push(slug.split('--')[0]);
+      for (const s of candidates) {
+        for (const loc of ['ru', 'en-US']) {
+          const url = `https://store-content.ak.epicgames.com/api/${loc}/content/products/${encodeURIComponent(s)}`;
+          try {
+            const json = await fetchJsonViaProxies(url, (j) => Boolean(j && (j.productName || (j.pages && j.pages.length))));
+            return { json, matchedSlug: s };
+          } catch { /* try next locale/slug */ }
+        }
+      }
+      return null;
+    }
+
+    async function fetchEpicCatalogGraphQL(keyword, slug, locale = 'ru', country = 'RU') {
+      const safeKw = String(keyword || slug).replace(/["\\]/g, ' ').trim();
+      const query = `{Catalog{searchStore(country:"${country}",locale:"${locale}",keywords:"${safeKw}",count:15){elements{title productSlug urlSlug description effectiveDate releaseDate keyImages{type url} categories{path} tags{name} price(country:"${country}"){totalPrice{discountPrice originalPrice fmtPrice(locale:"${locale}"){originalPrice discountPrice}}}}}}}`;
+      const target = `https://graphql.epicgames.com/graphql?query=${encodeURIComponent(query)}`;
+      const json = await fetchJsonViaProxies(target, (j) => Boolean(j && j.data && j.data.Catalog && j.data.Catalog.searchStore));
+      const items = json.data.Catalog.searchStore.elements || [];
+      const baseSlug = slug.split('--')[0];
+      const norm = (str) => String(str || '').toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '');
+      const hit = items.find((el) => {
+        const ps = String(el.productSlug || '').toLowerCase();
+        const us = String(el.urlSlug || '').toLowerCase();
+        return ps === slug || ps.startsWith(`${baseSlug}/`) || ps === baseSlug || us === slug || us === baseSlug;
+      }) || items.find((el) => keyword && norm(el.title) === norm(keyword))
+        || items.find((el) => norm(el.productSlug).includes(norm(baseSlug)));
+      return hit || null;
+    }
+
+    async function fetchEpicGame(slug) {
+      let contentRes = null;
+      let catalogItem = null;
+
+      // Сначала пробуем статический CDN Epic (быстро и без лимитов), затем добираем цену и теги через GraphQL
+      contentRes = await fetchEpicContentJson(slug);
+      const contentTitle = contentRes && contentRes.json && contentRes.json.productName;
+      const kw = contentTitle || slug.split('--')[0].replace(/-/g, ' ');
+
+      try {
+        catalogItem = await fetchEpicCatalogGraphQL(kw, slug, 'ru', 'RU');
+      } catch { /* попробуем US fallback */ }
+      if (!catalogItem) {
+        try {
+          catalogItem = await fetchEpicCatalogGraphQL(kw, slug, 'en-US', 'US');
+        } catch { /* GraphQL может быть недоступен через прокси */ }
+      }
+
+      if (!contentRes && !catalogItem) {
+        throw new Error('epic proxies failed');
+      }
+
+      const content = (contentRes && contentRes.json) || {};
+      const page = (content.pages && (content.pages.find((p) => p.type === 'productHome') || content.pages[0])) || {};
+      const pData = page.data || {};
+      const about = pData.about || {};
+      const meta = pData.meta || {};
+      const hero = pData.hero || {};
+      const reqs = (pData.requirements && pData.requirements.systems) || [];
+
+      const rawType = String(page.type || '').toLowerCase();
+      if (rawType.includes('dlc') || rawType.includes('addon')) {
+        return { notGame: 'Похоже, это дополнение (DLC), а не основная игра.' };
+      }
+
+      const name = (catalogItem && catalogItem.title) || content.productName || kw;
+      const descParts = [
+        catalogItem && catalogItem.description,
+        about.shortDescription,
+        about.description,
+      ].filter(Boolean);
+      const descText = stripHtml(descParts.join(' '));
+
+      const image =
+        hero.backgroundImageUrl ||
+        hero.portraitBackgroundImageUrl ||
+        (pData.carousel && pData.carousel.items && pData.carousel.items[0] && pData.carousel.items[0].image && pData.carousel.items[0].image.src) ||
+        (catalogItem && catalogItem.keyImages && (
+          (catalogItem.keyImages.find((k) => /wide|landscape|diesel/i.test(k.type)) || catalogItem.keyImages[0]) || {}
+        ).url) ||
+        '';
+
+      const tagSet = new Set();
+      if (catalogItem && Array.isArray(catalogItem.tags)) {
+        catalogItem.tags.forEach((t) => t && t.name && tagSet.add(String(t.name)));
+      }
+      if (Array.isArray(meta.tags)) {
+        meta.tags.forEach((t) => {
+          if (typeof t === 'string') tagSet.add(t);
+          else if (t && t.name) tagSet.add(String(t.name));
+        });
+      }
+      const genres = [...tagSet];
+      const tagLower = genres.join(' ').toLowerCase();
+
+      const releaseRaw = (catalogItem && (catalogItem.releaseDate || catalogItem.effectiveDate)) || meta.launchDate || '';
+      const yearMatch = String(releaseRaw).match(/\b(19\d{2}|20\d{2})\b/);
+      let releaseStr = '';
+      if (releaseRaw) {
+        const dt = new Date(releaseRaw);
+        releaseStr = Number.isNaN(dt.getTime()) ? String(releaseRaw) : dt.toLocaleDateString('ru-RU');
+      }
+
+      let isFree = null;
+      let priceLabel = 'Цена недоступна (прокси)';
+      if (catalogItem && catalogItem.price && catalogItem.price.totalPrice) {
+        const tp = catalogItem.price.totalPrice;
+        isFree = tp.originalPrice === 0 || tp.discountPrice === 0;
+        const fmt = tp.fmtPrice && (tp.fmtPrice.discountPrice || tp.fmtPrice.originalPrice);
+        priceLabel = isFree ? 'Бесплатно' : (fmt && fmt !== '0' ? fmt : 'Платная');
+      }
+
+      const sysTypes = reqs.map((s) => String((s && s.systemType) || '').toLowerCase());
+      const hasReqs = sysTypes.length > 0;
+      const hasTags = genres.length > 0;
+
+      return {
+        storeName: 'Epic Games',
+        name,
+        image,
+        genres,
+        descText,
+        releaseStr,
+        releaseYear: yearMatch ? Number(yearMatch[1]) : null,
+        isFree,
+        priceLabel,
+        hasAchievements: hasTags ? /достиж|achievement/.test(tagLower) : null,
+        supportsMac: hasReqs ? sysTypes.some((s) => s.includes('mac')) : (hasTags ? /\bmac\b|macos/.test(tagLower) : null),
+        supportsLinux: hasReqs ? sysTypes.some((s) => s.includes('linux')) : (hasTags ? /linux/.test(tagLower) : null),
+        hasSingle: hasTags ? /одиноч|одного|single/.test(tagLower) : null,
+        hasMulti: hasTags ? /мультипл|кооп|нескольк|multi|co-op|coop/.test(tagLower) : null,
+      };
+    }
+
+    async function verifyGame(rawUrl) {
+      const parsed = parseGameUrl(rawUrl);
+      if (parsed.error) {
+        showFeedback('info', 'Проверь ссылку', parsed.error);
+        return;
+      }
+
+      let game;
+      try {
+        game = parsed.store === 'steam'
+          ? await fetchSteamGame(parsed.appId)
+          : await fetchEpicGame(parsed.slug);
+      } catch {
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'btn btn-secondary';
+        retryBtn.textContent = 'Повторить';
+        retryBtn.addEventListener('click', () => handleUrlSubmit());
+        const storeLabel = parsed.store === 'epic' ? 'Epic Games' : 'Steam';
+        showFeedback(
+          'info',
+          `Не удалось связаться с ${storeLabel}`,
+          'Публичные CORS-прокси сейчас перегружены или магазин не ответил. Жизнь НЕ списана — попробуй ещё раз или скинь ссылку из другого магазина.',
+          retryBtn
+        );
+        return;
+      }
+
+      if (game.notFound) {
+        showFeedback('info', 'Игра не найдена', `${game.notFound} Жизнь не списана.`);
+        return;
+      }
+      if (game.notGame) {
+        showFeedback('info', 'Это не основная игра', `${game.notGame} Жизнь не списана.`);
+        return;
+      }
+
+      const genresLower = game.genres.map((s) => s.toLowerCase());
+      const descLower = game.descText.toLowerCase();
+      let allOk = true;
+      let missingDataReason = '';
+
+      for (const cond of state.currentTask.conditions) {
+        if (cond.type === 'genre') {
+          if (!genresLower.length) {
+            cond.status = 'pending';
+            cond.detail = 'Магазин не отдал список жанров/тегов';
+            missingDataReason = `Не удалось прочитать жанры этой игры в ${game.storeName}.`;
+          } else {
+            const hit = genresLower.some((g) => cond.match.some((m) => g.includes(m)));
+            cond.status = hit ? 'pass' : 'fail';
+            cond.detail = `Жанры / теги: ${game.genres.slice(0, 6).join(', ')}`;
+            if (!hit) allOk = false;
+          }
+        } else if (cond.type === 'price') {
+          if (game.isFree === null) {
+            cond.status = 'pending';
+            cond.detail = 'Не удалось получить цену из каталога Epic Games';
+            missingDataReason = 'Цену Epic Games сейчас не удалось прочитать через прокси — попробуй ссылку из Steam или повтори позже.';
+          } else {
+            const hit = cond.mode === 'free' ? game.isFree : !game.isFree;
+            cond.status = hit ? 'pass' : 'fail';
+            cond.detail = `Цена (${game.storeName}): ${game.priceLabel}`;
+            if (!hit) allOk = false;
+          }
+        } else if (cond.type === 'year') {
+          const hit = game.releaseYear !== null && game.releaseYear >= cond.min && game.releaseYear <= cond.max;
+          cond.status = hit ? 'pass' : 'fail';
+          cond.detail = game.releaseYear ? `Дата выхода: ${game.releaseStr}` : 'Год выхода не указан';
+          if (!hit) allOk = false;
+        } else if (cond.type === 'keyword') {
+          const hit = cond.stems.some((st) => descLower.includes(st.toLowerCase()));
+          cond.status = hit ? 'pass' : 'fail';
+          cond.detail = hit ? 'Ключевое слово найдено в описании' : 'В описании нет этого слова';
+          if (!hit) allOk = false;
+        } else if (cond.type === 'extra') {
+          const map = {
+            achievements: game.hasAchievements,
+            mac: game.supportsMac,
+            linux: game.supportsLinux,
+            single: game.hasSingle,
+            multi: game.hasMulti,
+          };
+          const val = map[cond.extraId];
+          if (val === null || val === undefined) {
+            cond.status = 'pending';
+            cond.detail = 'Эта характеристика не отдаётся магазином';
+            missingDataReason = `В ${game.storeName} не удалось проверить этот пункт — попробуй ссылку из Steam.`;
+          } else {
+            cond.status = val ? 'pass' : 'fail';
+            cond.detail = val ? 'Подтверждено в карточке игры' : `Не указано в карточке ${game.storeName}`;
+            if (!val) allOk = false;
+          }
+        }
+      }
+
+      renderConditions();
+      renderGamePreview(game);
+
+      if (missingDataReason && allOk) {
+        showFeedback('info', 'Не хватило данных карточки', `${missingDataReason} Жизнь не списана.`);
+        return;
+      }
+
+      if (allOk) {
+        const praise = pick(['В яблочко!', 'Точно в цель!', 'Отличный выбор!', 'Красиво!']);
+        awardRoundWin(`${praise} ${game.name} (${game.storeName})`);
+      } else {
+        penalizeLife('Мимо, не подошла', `«${game.name}» не закрывает все условия раунда.`);
+      }
+    }
+
+    function renderGamePreview(game) {
+      const box = $('urlResultPreview');
+      box.innerHTML = '';
+      const wrap = document.createElement('div');
+      wrap.className = 'result-preview';
+
+      if (game.image) {
+        const img = document.createElement('img');
+        img.className = 'result-thumb';
+        img.src = game.image;
+        img.alt = game.name || 'Обложка игры';
+        img.referrerPolicy = 'no-referrer';
+        img.onerror = () => img.remove();
+        wrap.appendChild(img);
+      }
+
+      const body = document.createElement('div');
+      body.className = 'result-body';
+      const h = document.createElement('p');
+      h.className = 'result-title';
+      h.textContent = game.name;
+      const meta = document.createElement('p');
+      meta.className = 'result-meta';
+      const genreText = game.genres.length ? ` · ${game.genres.slice(0, 3).join(', ')}` : '';
+      meta.textContent = `${game.storeName} · ${game.priceLabel} · ${game.releaseStr || 'Дата неизвестна'}${genreText}`;
+      const snip = document.createElement('p');
+      snip.className = 'result-snippet';
+      snip.textContent = game.descText
+        ? game.descText.slice(0, 170) + (game.descText.length > 170 ? '…' : '')
+        : 'Описание не загружено.';
+      body.append(h, meta, snip);
+      wrap.appendChild(body);
+      box.appendChild(wrap);
+    }
+
+    async function handleUrlSubmit(e) {
+      if (e) e.preventDefault();
+      if (state.roundLocked || state.verifying || !state.currentTask) return;
+      const rawUrl = $('inputUrlAnswer').value.trim();
+      if (!rawUrl) {
+        showToast('Сначала вставь ссылку');
+        $('inputUrlAnswer').focus();
+        return;
+      }
+
+      state.verifying = true;
+      renderHUD();
+      const btn = $('btnVerifyUrl');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Проверяем…</span>';
+      hideFeedback();
+
+      try {
+        if (state.currentTask.mode === 'wiki') {
+          await verifyWiki(rawUrl);
+        } else if (state.currentTask.mode === 'steam') {
+          await verifyGame(rawUrl);
+        }
+      } catch {
+        showFeedback('info', 'Ошибка сети', 'Не удалось получить ответ от сервера проверки. Жизнь не списана — попробуй ещё раз.');
+      } finally {
+        state.verifying = false;
+        if (!state.roundLocked) {
+          btn.disabled = false;
+          btn.textContent = 'Проверить';
+        }
+        renderHUD();
+      }
+    }
+
+    // ===== Проверка 3: Фото-охота (TensorFlow.js + MobileNet CDN) =====
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) {
+          resolve();
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error(`Не удалось загрузить ${src}`));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function ensureMobileNetLoaded() {
+      if (state.mobilenetModel) return state.mobilenetModel;
+      if (state.mobilenetLoading) return state.mobilenetLoading;
+
+      const bar = $('modelLoadingBar');
+      const txt = $('modelLoadingText');
+      bar.style.borderColor = '';
+      bar.style.background = '';
+      bar.classList.remove('hidden');
+      txt.textContent = 'Загружаем нейросеть MobileNet в браузер (один раз за сессию)…';
+
+      state.mobilenetLoading = (async () => {
+        try {
+          if (!window.tf) {
+            await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js');
+          }
+          if (!window.mobilenet) {
+            await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js');
+          }
+          state.mobilenetModel = await window.mobilenet.load({ version: 2, alpha: 1.0 });
+          bar.classList.add('hidden');
+          return state.mobilenetModel;
+        } catch (err) {
+          state.mobilenetLoading = null;
+          txt.textContent = 'Не удалось загрузить MobileNet (проверь интернет или блокировщик рекламы).';
+          bar.style.borderColor = 'rgba(244,63,94,0.45)';
+          bar.style.background = 'rgba(244,63,94,0.08)';
+          throw err;
+        }
+      })();
+
+      return state.mobilenetLoading;
+    }
+
+    function resetPhotoView() {
+      if (state.photoUrl) {
+        URL.revokeObjectURL(state.photoUrl);
+        state.photoUrl = null;
+      }
+      $('photoDropzone').classList.remove('hidden');
+      $('photoPreviewWrap').classList.add('hidden');
+      $('photoPredList').innerHTML = '';
+      $('inputPhotoFile').value = '';
+      $('inputCameraFile').value = '';
+    }
+
+    async function handlePhotoFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Нужен файл изображения (JPG, PNG или WebP)');
+        return;
+      }
+      if (state.roundLocked || state.verifying || !state.currentTask || state.currentTask.mode !== 'photo') return;
+
+      if (state.photoUrl) URL.revokeObjectURL(state.photoUrl);
+      state.photoUrl = URL.createObjectURL(file);
+
+      const img = $('photoPreviewImg');
+      img.src = state.photoUrl;
+      $('photoDropzone').classList.add('hidden');
+      $('photoPreviewWrap').classList.remove('hidden');
+      $('photoPredList').innerHTML = '';
+      $('photoStatusTitle').textContent = 'Анализируем изображение…';
+      hideFeedback();
+
+      state.verifying = true;
+      renderHUD();
+
+      try {
+        const model = await ensureMobileNetLoaded();
+        await new Promise((resolve) => {
+          if (img.complete && img.naturalWidth > 0) resolve();
+          else img.onload = resolve;
+        });
+
+        const predictions = await model.classify(img, 5);
+        const task = state.currentTask;
+        const matchTokens = task.target.match.map((m) => m.toLowerCase());
+
+        let matchedPred = null;
+        let matchedIndex = -1;
+
+        predictions.forEach((p, idx) => {
+          const classLower = p.className.toLowerCase();
+          const isMatch = matchTokens.some((tok) => classLower.includes(tok));
+          if (isMatch && matchedPred === null) {
+            matchedPred = p;
+            matchedIndex = idx;
+          }
+        });
+
+        const list = $('photoPredList');
+        list.innerHTML = '';
+        predictions.forEach((p, idx) => {
+          const pct = Math.round(p.probability * 100);
+          const isHit = idx === matchedIndex;
+          const li = document.createElement('li');
+          li.className = 'pred-row';
+
+          const head = document.createElement('div');
+          head.className = 'pred-head';
+          const name = document.createElement('span');
+          name.className = `pred-name${isHit ? ' match' : ''}`;
+          name.textContent = `${idx + 1}. ${translateMobileNetLabel(p.className)}`;
+          const pctEl = document.createElement('span');
+          pctEl.className = 'pred-pct';
+          pctEl.textContent = `${pct}%`;
+          head.append(name, pctEl);
+
+          const bar = document.createElement('div');
+          bar.className = 'pred-bar';
+          const fill = document.createElement('div');
+          fill.className = `pred-bar-fill${isHit ? ' match' : ''}`;
+          fill.style.width = `${Math.max(3, pct)}%`;
+          bar.appendChild(fill);
+
+          li.append(head, bar);
+          list.appendChild(li);
+        });
+
+        const rankOk = matchedPred !== null && matchedIndex < task.topK;
+        const probOk = matchedPred !== null && matchedPred.probability >= task.minProb;
+
+        task.conditions[0].status = matchedPred ? 'pass' : 'fail';
+        task.conditions[0].detail = matchedPred
+          ? `Узнано: ${translateMobileNetLabel(matchedPred.className)}`
+          : 'Целевой объект не распознан на фото';
+
+        if (task.conditions[1]) {
+          task.conditions[1].status = rankOk && probOk ? 'pass' : 'fail';
+          task.conditions[1].detail = matchedPred
+            ? `Позиция #${matchedIndex + 1}, уверенность ${Math.round(matchedPred.probability * 100)}%`
+            : 'Нужно более чёткое фото';
+        }
+        renderConditions();
+
+        if (rankOk && probOk) {
+          $('photoStatusTitle').textContent = 'Есть, нейронка узнала!';
+          const praise = pick(['В яблочко!', 'Чёткое фото!', 'Сразу узнала!', 'Красиво!']);
+          awardRoundWin(`${praise} Это ${task.target.label.toLowerCase()}.`);
+        } else if (matchedPred) {
+          $('photoStatusTitle').textContent = 'Почти, чуть не хватило уверенности.';
+          penalizeLife(
+            'Нейронка сомневается',
+            `Она увидела ${translateMobileNetLabel(matchedPred.className)} (#${matchedIndex + 1}, ${Math.round(matchedPred.probability * 100)}%). Нужно в Топ-${task.topK} от ${Math.round(task.minProb * 100)}%.`
+          );
+        } else {
+          $('photoStatusTitle').textContent = 'Похоже, в кадре что-то другое';
+          penalizeLife('Не угадала', `Нужен объект «${task.target.label}». Попробуй другой ракурс или фотку.`);
+        }
+      } catch {
+        $('photoStatusTitle').textContent = 'Не удалось выполнить распознавание';
+        showFeedback('info', 'Нейросеть недоступна', 'Не удалось загрузить модель MobileNet с CDN. Жизнь не списана.');
+      } finally {
+        state.verifying = false;
+        renderHUD();
+      }
+    }
+
+    // ===== Модальные окна =====
+    function openModal(id) {
+      $(id).classList.remove('hidden');
+      if (id === 'modalLeaderboard') renderLeaderboardTable();
+    }
+
+    function closeModal(id) {
+      $(id).classList.add('hidden');
+    }
+
+    function renderLeaderboardTable() {
+      const tbody = $('lbTableBody');
+      tbody.innerHTML = '';
+      const rows = Leaderboard.top(state.lbFilter, 10);
+
+      if (!rows.length) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 6;
+        td.style.textAlign = 'center';
+        td.style.color = 'var(--text-muted)';
+        td.style.padding = '28px 10px';
+        td.textContent = state.lbFilter === 'all'
+          ? 'Пока нет ни одного рекорда. Сыграй первую партию и займи первое место!'
+          : 'В этом режиме пока нет рекордов. Стань первым!';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      rows.forEach((row, idx) => {
+        const rank = idx + 1;
+        const tr = document.createElement('tr');
+        if (row.id === state.lastEntryId) tr.className = 'is-player';
+
+        const tdRank = document.createElement('td');
+        tdRank.className = `lb-rank${rank <= 3 ? ` lb-rank-${rank}` : ''}`;
+        tdRank.textContent = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : String(rank);
+
+        const tdName = document.createElement('td');
+        tdName.style.fontWeight = '700';
+        tdName.textContent = row.name;
+
+        const tdMode = document.createElement('td');
+        tdMode.style.color = 'var(--text-secondary)';
+        tdMode.textContent = MODE_META[row.mode] ? MODE_META[row.mode].short : row.mode;
+
+        const tdLvl = document.createElement('td');
+        tdLvl.className = 'lb-num';
+        tdLvl.textContent = String(row.level);
+
+        const tdScore = document.createElement('td');
+        tdScore.className = 'lb-num';
+        tdScore.style.color = 'var(--accent-cyan)';
+        tdScore.style.fontWeight = '700';
+        tdScore.textContent = formatNumber(row.score);
+
+        const tdDate = document.createElement('td');
+        tdDate.className = 'lb-num';
+        tdDate.style.color = 'var(--text-muted)';
+        tdDate.textContent = row.date || '—';
+
+        tr.append(tdRank, tdName, tdMode, tdLvl, tdScore, tdDate);
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ===== Поделиться результатом =====
+    async function shareResult() {
+      const modeName = MODE_META[state.selectedMode].label;
+      const combo = getComboMultiplier(state.bestStreak);
+      const text = [
+        `🧭 WebSeeker от KingHomak Studio`,
+        `🎮 Режим: ${modeName}`,
+        `🏆 Счёт: ${formatNumber(state.score)} очков`,
+        `🚀 Уровней пройдено: ${state.levelsCleared}`,
+        `🔥 Лучшее комбо: ×${combo}`,
+        `Сможешь побить мой рекорд? #WebSeeker #KingHomakStudio`,
+      ].join('\n');
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      SoundFX.click();
+      $('shareBtnLabel').textContent = 'Скопировано!';
+      showToast('Результат скопирован — можно отправлять в Telegram или VK');
+      setTimeout(() => { $('shareBtnLabel').textContent = 'Поделиться результатом'; }, 2400);
+    }
+
+    // ===== Обработчики событий =====
+    function bindEvents() {
+      // Никнейм
+      $('inputNickname').value = state.nickname;
+      updatePlayerHeaderUI();
+      $('inputNickname').addEventListener('input', () => {
+        state.nickname = $('inputNickname').value.trim();
+        updatePlayerHeaderUI();
+      });
+      $('inputNickname').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') startNewGame();
+      });
+
+      // Выбор режима
+      document.querySelectorAll('.mode-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          SoundFX.click();
+          const mode = card.dataset.mode;
+          state.selectedMode = mode;
+          document.querySelectorAll('.mode-card').forEach((c) => {
+            const active = c.dataset.mode === mode;
+            c.classList.toggle('selected', active);
+            c.setAttribute('aria-checked', String(active));
+          });
+          // Фоновая предзагрузка MobileNet при выборе фото/микса
+          if (mode === 'photo' || mode === 'mixed') {
+            ensureMobileNetLoaded().catch(() => {});
+          }
+        });
+      });
+
+      // Кнопки навигации
+      $('btnStartGame').addEventListener('click', startNewGame);
+      $('btnPlayAgain').addEventListener('click', startNewGame);
+      $('btnGoMenu').addEventListener('click', () => { SoundFX.click(); updatePlayerHeaderUI(); showScreen('menu'); });
+      $('btnGoLeaderboard').addEventListener('click', () => { SoundFX.click(); openModal('modalLeaderboard'); });
+      $('btnShareResult').addEventListener('click', shareResult);
+
+      $('btnHomeLogo').addEventListener('click', () => {
+        if (state.screen === 'playing') {
+          handleExitClick();
+        } else {
+          SoundFX.click();
+          updatePlayerHeaderUI();
+          showScreen('menu');
+        }
+      });
+
+      $('btnExitGame').addEventListener('click', handleExitClick);
+
+      function handleExitClick() {
+        if (!state.exitArmed) {
+          state.exitArmed = true;
+          $('exitConfirmSlot').textContent = 'Нажми «Назад» ещё раз для выхода';
+          clearTimeout(state.exitArmTimer);
+          state.exitArmTimer = setTimeout(() => {
+            state.exitArmed = false;
+            $('exitConfirmSlot').textContent = '';
+          }, 3000);
+          return;
+        }
+        clearTimeout(state.exitArmTimer);
+        state.exitArmed = false;
+        $('exitConfirmSlot').textContent = '';
+        stopTimer();
+        resetPhotoView();
+        SoundFX.click();
+        updatePlayerHeaderUI();
+        showScreen('menu');
+      }
+
+      // Звук
+      const syncSoundIcon = () => {
+        $('iconSoundOn').classList.toggle('hidden', SoundFX.muted);
+        $('iconSoundOff').classList.toggle('hidden', !SoundFX.muted);
+        $('btnToggleSound').setAttribute('aria-label', SoundFX.muted ? 'Включить звук' : 'Выключить звук');
+      };
+      syncSoundIcon();
+      $('btnToggleSound').addEventListener('click', () => {
+        SoundFX.muted = !SoundFX.muted;
+        localStorage.setItem(STORAGE_KEYS.muted, SoundFX.muted ? '1' : '0');
+        syncSoundIcon();
+        if (!SoundFX.muted) SoundFX.click();
+      });
+
+      // Модалки
+      $('btnOpenLeaderboard').addEventListener('click', () => { SoundFX.click(); openModal('modalLeaderboard'); });
+      $('btnOpenRules').addEventListener('click', () => { SoundFX.click(); openModal('modalRules'); });
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) closeModal(bd.id);
+        });
+      });
+
+      // Фильтры таблицы лидеров
+      document.querySelectorAll('[data-lb-filter]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          SoundFX.click();
+          state.lbFilter = tab.dataset.lbFilter;
+          document.querySelectorAll('[data-lb-filter]').forEach((t) => {
+            t.classList.toggle('active', t === tab);
+          });
+          renderLeaderboardTable();
+        });
+      });
+
+      // Форма ссылок (Вики / Steam)
+      $('formUrlSubmit').addEventListener('submit', handleUrlSubmit);
+      $('btnPasteUrl').addEventListener('click', async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            $('inputUrlAnswer').value = text.trim();
+            $('inputUrlAnswer').focus();
+            SoundFX.click();
+          }
+        } catch {
+          showToast('Нажми Ctrl+V прямо в поле ссылки');
+          $('inputUrlAnswer').focus();
+        }
+      });
+
+      // Пропуск задания
+      $('btnSkipRound').addEventListener('click', handleSkipRound);
+
+      // Фото-охота: файлы, камера, drag&drop
+      const dz = $('photoDropzone');
+      $('btnChoosePhoto').addEventListener('click', (e) => { e.stopPropagation(); $('inputPhotoFile').click(); });
+      $('btnCameraPhoto').addEventListener('click', (e) => { e.stopPropagation(); $('inputCameraFile').click(); });
+      $('btnRetryPhoto').addEventListener('click', () => { resetPhotoView(); hideFeedback(); });
+      dz.addEventListener('click', () => $('inputPhotoFile').click());
+      dz.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('inputPhotoFile').click(); }
+      });
+      $('inputPhotoFile').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handlePhotoFile(e.target.files[0]);
+      });
+      $('inputCameraFile').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handlePhotoFile(e.target.files[0]);
+      });
+
+      ['dragenter', 'dragover'].forEach((ev) => {
+        dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+      });
+      ['dragleave', 'drop'].forEach((ev) => {
+        dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('dragover'); });
+      });
+      dz.addEventListener('drop', (e) => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handlePhotoFile(f);
+      });
+
+      // Глобальная вставка картинки через Ctrl+V в режиме Фото-охоты
+      window.addEventListener('paste', (e) => {
+        if (state.screen !== 'playing' || !state.currentTask || state.currentTask.mode !== 'photo') return;
+        const items = (e.clipboardData && e.clipboardData.items) || [];
+        for (const item of items) {
+          if (item.type && item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) {
+              e.preventDefault();
+              handlePhotoFile(file);
+              return;
+            }
+          }
+        }
+      });
+
+      // Закрытие модалок по Esc
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal('modalLeaderboard');
+          closeModal('modalRules');
+        }
+      });
+    }
+
+    // ===== Инициализация =====
+    Leaderboard.load(); // очищает старые демо-записи, если они были сохранены ранее
+    bindEvents();
+  })();
+  </script>
+</body>
+</html>
